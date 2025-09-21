@@ -28,13 +28,15 @@ const Start = () => {
           <div className="flex items-center gap-2">
             <LayoutDashboard className="text-primary h-6 w-6" />
             <CardTitle className="text-2xl font-bold">
-              Landing Page Builder
+              <h1> Landing Page Builder</h1>
             </CardTitle>
           </div>
 
           <CardDescription>
-            Create a clean, professional landing page to present your services,
-            products, or ideas.
+            <p>
+              Create a clean, professional landing page to present your
+              services, products, or ideas.
+            </p>
           </CardDescription>
         </CardHeader>
 
