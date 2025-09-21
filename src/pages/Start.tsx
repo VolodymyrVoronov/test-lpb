@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 
 import { ROUTES } from "@/constants";
 
+import { BackgroundLines } from "@/components/ui/background-lines";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,8 +23,8 @@ import {
 
 const Start = () => {
   return (
-    <div className="flex h-screen w-screen flex-col items-center justify-center space-y-3 p-2 md:p-6 lg:p-10">
-      <Card className="border-primary sm:w-md">
+    <BackgroundLines className="flex h-screen w-screen flex-col items-center justify-center space-y-3 p-2 md:p-6 lg:p-10">
+      <Card className="border-primary z-10 sm:w-md">
         <CardHeader className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             <LayoutDashboard className="text-primary h-6 w-6" />
@@ -72,7 +73,7 @@ const Start = () => {
           </Button>
         </CardFooter>
       </Card>
-    </div>
+    </BackgroundLines>
   );
 };
 
