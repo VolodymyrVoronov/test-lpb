@@ -15,7 +15,7 @@ const App = () => {
         fallback={
           <Spinner
             wrapperClassName="h-screen flex items-center justify-center"
-            loaderClassName="size-4"
+            loaderClassName="size-5 text-primary"
           />
         }
       >
