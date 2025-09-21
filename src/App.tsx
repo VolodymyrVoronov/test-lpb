@@ -1,36 +1,31 @@
-import { useEsbuild } from "./hooks/useEsbuild";
-import { useExportLandingPage } from "./hooks/useExportLandingPage";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import { Button } from "./components/ui/button";
+import { ROUTES } from "./constants";
+
+import Spinner from "./components/Spinner";
+
+const Start = lazy(() => import("./pages/Start"));
+const Main = lazy(() => import("./pages/Main"));
 
 const App = () => {
-  const { ready, error } = useEsbuild();
-  const { exportPage, loading, error: exportError } = useExportLandingPage();
-
   return (
-    <div className="p-10 text-center h-screen w-screen flex flex-col justify-center items-center">
-      {error && (
-        <div style={{ color: "red", marginBottom: 8 }}>
-          Compiler error: {error.message}
-        </div>
-      )}
-
-      {exportError && (
-        <div className="text-red-600 mb-4">
-          Export error: {exportError.message}
-        </div>
-      )}
-
-      <Button onClick={exportPage} disabled={!ready}>
-        {!ready
-          ? "Loading Compiler..."
-          : loading
-          ? "Exporting..."
-          : "Export Landing Page"}
-      </Button>
-    </div>
+    <BrowserRouter>
+      <Suspense
+        fallback={
+          <Spinner
+            wrapperClassName="h-screen flex items-center justify-center"
+            loaderClassName="size-4"
+          />
+        }
+      >
+        <Routes>
+          <Route path={ROUTES.START} element={<Start />} />
+          <Route path={ROUTES.CONSTRUCTOR} element={<Main />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 };
 
 export default App;
-

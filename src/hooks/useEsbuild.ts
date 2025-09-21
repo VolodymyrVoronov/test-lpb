@@ -47,7 +47,7 @@ export function useEsbuild() {
         } catch (firstErr) {
           console.warn(
             "esbuild initialize with worker failed; falling back to worker: false",
-            firstErr
+            firstErr,
           );
           // fallback: try without worker (main-thread). This often avoids CORS/worker path issues in dev.
           await esbuild.initialize({ wasmURL, worker: false });
