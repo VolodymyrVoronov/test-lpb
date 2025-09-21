@@ -41,7 +41,7 @@ const Start = () => {
         </CardHeader>
 
         <CardContent className="text-sm">
-          <p>Key features include:</p>
+          <p className="font-semibold">Key features include:</p>
           <ol className="mt-4 flex flex-col gap-3 pl-0">
             <li className="flex items-center gap-2">
               <CheckCircle className="size-5 text-green-500" />
