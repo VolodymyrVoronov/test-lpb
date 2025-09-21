@@ -44,10 +44,6 @@ const Start = () => {
           <p className="font-semibold">Key features include:</p>
           <ol className="mt-4 flex flex-col gap-3 pl-0">
             <li className="flex items-center gap-2">
-              <CheckCircle className="size-5 text-green-500" />
-              Generate a static landing page
-            </li>
-            <li className="flex items-center gap-2">
               <Layout className="size-5 text-blue-500" />
               Intuitive drag-and-drop editor
             </li>
@@ -58,6 +54,10 @@ const Start = () => {
             <li className="flex items-center gap-2">
               <Palette className="size-5 text-pink-500" />
               Wide range of customizable themes
+            </li>
+            <li className="flex items-center gap-2">
+              <CheckCircle className="size-5 text-green-500" />
+              Generate a static landing page
             </li>
             <li className="flex items-center gap-2">
               <Download className="size-5 text-orange-500" />
