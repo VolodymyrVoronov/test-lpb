@@ -15,9 +15,7 @@ export const BackgroundLines = ({
   };
 }) => {
   return (
-    <div
-      className={cn("h-[20rem] w-full md:h-screen dark:bg-black", className)}
-    >
+    <div className={cn("h-[20rem] w-full md:h-screen", className)}>
       <SVG svgOptions={svgOptions} />
       {children}
     </div>
