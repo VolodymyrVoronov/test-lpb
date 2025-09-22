@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "@/constants";
 import { useThemeToggle } from "@/hooks/useThemeToggle";
 
+import Logos from "@/components/Logos";
 import { BackgroundLines } from "@/components/ui/background-lines";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +22,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import Logos from "@/components/Logos";
 
 const Start = () => {
   const themeToggle = useThemeToggle();
