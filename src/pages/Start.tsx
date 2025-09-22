@@ -20,6 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import Logos from "@/components/Logos";
 
 const Start = () => {
   return (
@@ -67,10 +68,12 @@ const Start = () => {
           </ol>
         </CardContent>
 
-        <CardFooter className="flex">
+        <CardFooter className="flex flex-col gap-4">
           <Button asChild className="w-full">
             <Link to={ROUTES.CONSTRUCTOR}>Start Building</Link>
           </Button>
+
+          <Logos />
         </CardFooter>
       </Card>
     </BackgroundLines>
