@@ -10,7 +10,6 @@ const Logos = () => {
         className="transition hover:scale-110 hover:opacity-80"
       >
         <img src="/logo-daisyui.svg" alt="DaisyUI logo" className="h-6 w-6" />
-        <span className="sr-only">DaisyUI</span>
       </a>
       <span>and</span>
       <a
@@ -25,7 +24,6 @@ const Logos = () => {
           alt="ShadCN logo"
           className="h-6 w-6 dark:invert"
         />
-        <span className="sr-only">ShadCN UI</span>
       </a>
     </div>
   );
