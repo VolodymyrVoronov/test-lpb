@@ -27,7 +27,7 @@ const Start = () => {
   const themeToggle = useThemeToggle();
 
   return (
-    <BackgroundLines className="h-screen w-screen p-2">
+    <BackgroundLines className="h-[100svh] w-screen p-2">
       <div className="z-10 grid h-full w-full grid-cols-1 grid-rows-[auto_1fr] place-items-center">
         <header className="z-10">{themeToggle}</header>
 
