@@ -7,7 +7,7 @@ const Logos = () => {
         target="_blank"
         rel="noopener noreferrer"
         title="DaisyUI"
-        className="transition transition-all hover:scale-110 hover:opacity-80"
+        className="transition hover:scale-110 hover:opacity-80"
       >
         <img src="/logo-daisyui.svg" alt="DaisyUI logo" className="h-6 w-6" />
       </a>
@@ -17,7 +17,7 @@ const Logos = () => {
         target="_blank"
         rel="noopener noreferrer"
         title="ShadCN UI"
-        className="transition transition-all hover:scale-110 hover:opacity-80"
+        className="transition hover:scale-110 hover:opacity-80"
       >
         <img src="/logo-shadcn.svg" alt="ShadCN logo" className="h-6 w-6" />
       </a>
