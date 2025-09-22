@@ -61,7 +61,7 @@ const Start = () => {
               </li>
               <li className="flex items-center gap-2">
                 <Palette className="size-5 text-pink-500" />
-                Wide range of customizable themes
+                Wide range of different themes
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="size-5 text-green-500" />
