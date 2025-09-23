@@ -1,4 +1,4 @@
-import { Laptop, Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -81,7 +81,7 @@ export function useThemeToggle() {
               size="icon"
               onClick={() => setTheme("system")}
             >
-              <Laptop className="h-5 w-5" />
+              <Monitor className="h-5 w-5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>System</TooltipContent>
