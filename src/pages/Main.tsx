@@ -1,5 +1,17 @@
+import MainLayout from "@/layouts/MainLayout";
+
+import MainHeader from "@/components/MainHeader";
+
 const Main = () => {
-  return <div>Main</div>;
+  return (
+    <MainLayout>
+      <MainHeader />
+      <div className="bg-green-400">Left</div>
+      <div className="h-full bg-blue-400">Main</div>
+      <div className="bg-yellow-400">Right</div>
+      <div className="bg-pink-400">Footer</div>
+    </MainLayout>
+  );
 };
 
 export default Main;
