@@ -8,7 +8,8 @@ const MainHeader = () => {
       <div className="justify-self-start">Menu</div>
 
       <div className="flex flex-row gap-10 justify-self-center">
-        <UndoRedoButtons /> <DeviceToggle />
+        <UndoRedoButtons />
+        <DeviceToggle />
       </div>
 
       <div className="justify-self-end">

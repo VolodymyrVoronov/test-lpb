@@ -1,1 +1,1 @@
-export type Device = "desktop" | "tablet" | "mobile";
+export type Device = "mobile" | "tablet" | "desktop" | "full";
