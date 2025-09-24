@@ -32,10 +32,10 @@ const DeviceToggle = () => {
               size="icon"
             >
               <Smartphone className="h-4 w-4" />
-              <span className="sr-only">Mobile</span>
+              <span className="sr-only">Mobile (340px)</span>
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Mobile</TooltipContent>
+          <TooltipContent>Mobile (340px)</TooltipContent>
         </Tooltip>
 
         <Tooltip>
@@ -46,10 +46,10 @@ const DeviceToggle = () => {
               size="icon"
             >
               <Tablet className="h-4 w-4" />
-              <span className="sr-only">Tablet</span>
+              <span className="sr-only">Tablet (768px)</span>
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Tablet</TooltipContent>
+          <TooltipContent>Tablet (768px)</TooltipContent>
         </Tooltip>
 
         <Tooltip>
@@ -60,10 +60,10 @@ const DeviceToggle = () => {
               size="icon"
             >
               <Laptop2 className="h-4 w-4" />
-              <span className="sr-only">Desktop</span>
+              <span className="sr-only">Desktop (1200px)</span>
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Desktop</TooltipContent>
+          <TooltipContent>Desktop (1200px)</TooltipContent>
         </Tooltip>
 
         <Tooltip>
@@ -74,10 +74,10 @@ const DeviceToggle = () => {
               size="icon"
             >
               <Maximize className="h-4 w-4" />
-              <span className="sr-only">Full</span>
+              <span className="sr-only">Full (100%)</span>
             </Button>
           </TooltipTrigger>
-          <TooltipContent>Full</TooltipContent>
+          <TooltipContent>Full (100%)</TooltipContent>
         </Tooltip>
       </TooltipProvider>
     </div>
