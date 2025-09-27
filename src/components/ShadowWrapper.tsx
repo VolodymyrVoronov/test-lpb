@@ -1,0 +1,54 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useShallow } from "zustand/react/shallow";
+
+import { useAppStore } from "@/store/app";
+import { cn } from "@/lib/utils";
+import { calculateContainerWidth } from "@/helpers";
+
+interface ShadowWrapperProps {
+  children: React.ReactNode;
+}
+
+const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
+  const [device] = useAppStore(useShallow((state) => [state.device]));
+
+  const hostRef = useRef<HTMLDivElement>(null);
+  const shadowRootRef = useRef<ShadowRoot | null>(null);
+
+  const [mountNode, setMountNode] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!hostRef.current) return;
+
+    if (!shadowRootRef.current) {
+      shadowRootRef.current = hostRef.current.attachShadow({ mode: "open" });
+
+      const tailwindLink = document.createElement("link");
+      tailwindLink.rel = "stylesheet";
+      tailwindLink.href = "/builder.css";
+      shadowRootRef.current.appendChild(tailwindLink);
+
+      const container = document.createElement("div");
+      container.id = "builder";
+      container.style.width = "100%";
+      shadowRootRef.current.appendChild(container);
+
+      setMountNode(container);
+    }
+  }, []);
+
+  return (
+    <div
+      ref={hostRef}
+      className={cn(
+        "flex h-full flex-col items-center-safe",
+        calculateContainerWidth(device),
+      )}
+    >
+      {mountNode ? createPortal(children, mountNode) : null}
+    </div>
+  );
+};
+
+export default ShadowWrapper;
