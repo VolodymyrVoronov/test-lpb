@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "build:builder": "tailwindcss -i ./src/builder.css -o ./public/builder.css"
+    "build:builder": "tailwindcss -i ./src/builder.css -o ./public/builder.css --minify"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "^5.2.7",
