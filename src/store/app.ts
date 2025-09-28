@@ -19,7 +19,7 @@ export const useAppStore = create(
   persist(
     devtools(
       temporal(
-        immer<IAppStore & IAppActions>((set, get) => ({
+        immer<IAppStore & IAppActions>((set) => ({
           device: "desktop",
 
           setDevice: (device) =>
@@ -31,9 +31,11 @@ export const useAppStore = create(
         })),
         {
           partialize: (state) => {
-            const { device, ...rest } = state;
+            const { setDevice } = state;
 
-            return rest;
+            return {
+              setDevice,
+            };
           },
         },
       ),
