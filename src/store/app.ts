@@ -9,10 +9,12 @@ import type { Device } from "@/types";
 
 export interface IAppStore {
   device: Device;
+  items: { id: string; content: string }[];
 }
 
 export interface IAppActions {
   setDevice: (device: Device) => void;
+  setItems: (items: { id: string; content: string }[]) => void;
 }
 
 export const useAppStore = create(
@@ -21,6 +23,11 @@ export const useAppStore = create(
       temporal(
         immer<IAppStore & IAppActions>((set) => ({
           device: "desktop",
+          items: [
+            { id: "item-1", content: "Item 1" },
+            { id: "item-2", content: "Item 2" },
+            { id: "item-3", content: "Item 3" },
+          ],
 
           setDevice: (device) =>
             set(
@@ -28,13 +35,22 @@ export const useAppStore = create(
                 state.device = device;
               }),
             ),
+
+          setItems: (items) =>
+            set(
+              produce((state) => {
+                state.items = items;
+              }),
+            ),
         })),
         {
           partialize: (state) => {
-            const { setDevice } = state;
+            const { items, setDevice, setItems } = state;
 
             return {
+              items,
               setDevice,
+              setItems,
             };
           },
         },

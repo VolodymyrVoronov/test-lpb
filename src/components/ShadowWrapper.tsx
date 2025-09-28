@@ -32,6 +32,8 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
       const container = document.createElement("div");
       container.id = "builder";
       container.style.width = "100%";
+      container.style.display = "flex";
+      container.style.flexDirection = "column";
       shadowRootRef.current.appendChild(container);
 
       setMountNode(container);

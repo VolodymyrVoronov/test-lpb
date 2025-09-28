@@ -1,35 +1,17 @@
-import {
-  closestCenter,
-  DndContext,
-  PointerSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-  arrayMove,
-  SortableContext,
-  useSortable,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
-import { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+
+import { useAppStore } from "@/store/app";
 
 import MainLayout from "@/layouts/MainLayout";
 
+import Builder from "@/components/Builder";
+import BuilderItem from "@/components/BuilderItem";
+import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
 import MainHeader from "@/components/MainHeader";
 
-const initialItems = [
-  { id: "item-1", content: "Item 1" },
-  { id: "item-2", content: "Item 2" },
-  { id: "item-3", content: "Item 3" },
-];
-
 const Main = () => {
-  const [items, setItems] = useState(initialItems);
-
-  const sensors = useSensors(useSensor(PointerSensor));
+  const [items] = useAppStore(useShallow((state) => [state.items]));
 
   return (
     <MainLayout>
@@ -37,31 +19,13 @@ const Main = () => {
       <div className="bg-green-400">Left</div>
 
       <BuilderWrapper>
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          modifiers={[restrictToVerticalAxis]}
-          onDragEnd={(event) => {
-            const { active, over } = event;
-            if (!over) return;
-
-            const oldIndex = items.findIndex((i) => i.id === active.id);
-            const newIndex = items.findIndex((i) => i.id === over.id);
-
-            if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
-              setItems(arrayMove(items, oldIndex, newIndex));
-            }
-          }}
-        >
-          <SortableContext
-            items={items.map((i) => i.id)}
-            strategy={verticalListSortingStrategy}
-          >
+        <Builder>
+          <BuilderItems>
             {items.map((item) => (
-              <SortableItem key={item.id} id={item.id} content={item.content} />
+              <BuilderItem key={item.id} id={item.id} content={item.content} />
             ))}
-          </SortableContext>
-        </DndContext>
+          </BuilderItems>
+        </Builder>
       </BuilderWrapper>
 
       <div className="bg-yellow-400">Right</div>
@@ -71,28 +35,6 @@ const Main = () => {
 };
 
 export default Main;
-
-function SortableItem({ id, content }: { id: string; content: string }) {
-  const { attributes, listeners, setNodeRef, transform, transition } =
-    useSortable({ id });
-
-  const style = {
-    padding: 12,
-    marginBottom: 8,
-    background: "#d1f7c4",
-    border: "1px solid #8bc34a",
-    borderRadius: 4,
-    cursor: "grab",
-    transform: CSS.Transform.toString(transform),
-    transition,
-  };
-
-  return (
-    <div ref={setNodeRef} {...attributes} {...listeners} style={style}>
-      {content}
-    </div>
-  );
-}
 
 // const { ready, error } = useEsbuild();
 // const { exportPage, loading, error: exportError } = useExportLandingPage();
