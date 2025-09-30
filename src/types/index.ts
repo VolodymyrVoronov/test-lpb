@@ -234,11 +234,13 @@ export interface IBackgroundImage {
   size: BackgroundSize;
 }
 
+export type Background = IBackgroundColor | IBackgroundImage;
+
 export interface IBuilderItemContainer extends IBuilderItemBase {
   type: "container";
   contentAlignment: ContentAlignment;
   margin: Margin;
-  background: string;
+  background: Background;
   content: string;
 }
 
@@ -246,12 +248,12 @@ export interface IBuilderItemFlex extends IBuilderItemBase {
   type: "flex";
   content: string;
   margin: Margin;
-  background: string;
+  background: Background;
 }
 
 export interface IBuilderItemGrid extends IBuilderItemBase {
   type: "grid";
   content: string;
   margin: Margin;
-  background: string;
+  background: Background;
 }
