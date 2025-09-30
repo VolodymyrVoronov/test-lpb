@@ -209,3 +209,49 @@ export type IBuilderItem =
   | IBuilderMockupBrowser
   | IBuilderMockupPhone
   | IBuilderMockupWindow;
+
+export type ContentAlignment = "left" | "center" | "right";
+export type Margin = [number, number, number, number];
+export interface IBackgroundColor {
+  color: string;
+  opacity: number;
+}
+export type BackgroundPosition =
+  | "center"
+  | "top"
+  | "bottom"
+  | "left"
+  | "right"
+  | "top left"
+  | "top right"
+  | "bottom left"
+  | "bottom right";
+export type BackgroundSize = "cover" | "contain" | "auto" | string;
+
+export interface IBackgroundImage {
+  image: string;
+  position: BackgroundPosition;
+  size: BackgroundSize;
+}
+
+export interface IBuilderItemContainer extends IBuilderItemBase {
+  type: "container";
+  contentAlignment: ContentAlignment;
+  margin: Margin;
+  background: string;
+  content: string;
+}
+
+export interface IBuilderItemFlex extends IBuilderItemBase {
+  type: "flex";
+  content: string;
+  margin: Margin;
+  background: string;
+}
+
+export interface IBuilderItemGrid extends IBuilderItemBase {
+  type: "grid";
+  content: string;
+  margin: Margin;
+  background: string;
+}
