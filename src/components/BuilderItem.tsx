@@ -17,32 +17,37 @@ const BuilderItem = ({ id, content }: IBuilderItemProps) => {
     transition,
   } = useSortable({ id });
 
-  const style = {
-    padding: 12,
-    background: "#d1f7c4",
-    border: "1px solid #8bc34a",
-    borderRadius: 4,
+  const builderItemWrapper = {
+    border: "1px solid #ff97cc",
     transform: CSS.Transform.toString(transform),
     transition,
+    height: "250px",
+  };
+
+  const builderItemDragButton = {
+    transform: "translateX(50%) translateY(-50%)",
+    top: "50%",
+    right: 0,
+    cursor: "grab",
+    padding: "4px",
+    background: "#ff97cc",
+    color: "#000000",
   };
 
   return (
-    <div ref={setNodeRef} style={style}>
+    <div
+      ref={setNodeRef}
+      style={{ position: "relative", ...builderItemWrapper }}
+    >
       {content}
 
       <button
         ref={setActivatorNodeRef}
         {...listeners}
         {...attributes}
-        className="custom-button"
         style={{
-          marginLeft: 8,
-          cursor: "grab",
-          padding: "4px",
-          border: "none",
-          background: "#8bc34a",
-          color: "#fff",
-          borderRadius: 4,
+          position: "absolute",
+          ...builderItemDragButton,
         }}
       >
         <GripVertical size={14} />

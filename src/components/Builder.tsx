@@ -32,6 +32,9 @@ const Builder = ({ children }: IBuilderProps) => {
       sensors={sensors}
       collisionDetection={closestCenter}
       modifiers={[restrictToVerticalAxis]}
+      autoScroll={{
+        enabled: true,
+      }}
       onDragEnd={(event) => {
         const { active, over } = event;
         if (!over) return;
