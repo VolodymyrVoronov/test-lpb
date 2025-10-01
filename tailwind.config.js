@@ -81,14 +81,6 @@ export default defineConfig({
     "chat-bubble-warning",
     "chat-bubble-error",
 
-    "collapse",
-    "collapse-title",
-    "collapse-content",
-    "collapse-arrow",
-    "collapse-plus",
-    "collapse-open",
-    "collapse-close",
-
     "diff",
     "diff-item-1",
     "diff-item-2",
