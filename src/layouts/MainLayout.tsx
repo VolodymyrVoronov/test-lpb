@@ -9,13 +9,13 @@ const MainLayout = ({
 }: IMainLayoutProps) => {
   return (
     <div className="grid h-[100svh] w-full [grid-template-columns:300px_1fr_300px] [grid-template-rows:auto_1fr_auto] [grid-template-areas:'header_header_header''left_builder_right''footer_footer_footer']">
-      <div className="border-b [grid-area:header]">{header}</div>
-      <div className="border-r [grid-area:left]">{left}</div>
-      <div className="flex h-full w-full justify-center overflow-auto [grid-area:builder]">
+      <header className="border-b [grid-area:header]">{header}</header>
+      <aside className="border-r [grid-area:left]">{left}</aside>
+      <main className="flex h-full w-full justify-center overflow-auto [grid-area:builder]">
         {builder}
-      </div>
-      <div className="border-l [grid-area:right]">{right}</div>
-      <div className="border-t [grid-area:footer]">{footer}</div>
+      </main>
+      <aside className="border-l [grid-area:right]">{right}</aside>
+      <footer className="border-t [grid-area:footer]">{footer}</footer>
     </div>
   );
 };

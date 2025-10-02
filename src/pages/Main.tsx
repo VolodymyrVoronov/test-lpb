@@ -4,10 +4,12 @@ import { useAppStore } from "@/store/app";
 
 import MainLayout from "@/layouts/MainLayout";
 
+import AccordionBuilderItems from "@/components/AccordionBuilderItems";
 import Builder from "@/components/Builder";
 import BuilderItem from "@/components/BuilderItem";
 import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
+import LeftSide from "@/components/LeftSide";
 import MainHeader from "@/components/MainHeader";
 
 const Main = () => {
@@ -16,7 +18,9 @@ const Main = () => {
   return (
     <MainLayout>
       <MainHeader />
-      <div className="bg-green-400">Left</div>
+      <LeftSide>
+        <AccordionBuilderItems />
+      </LeftSide>
 
       <BuilderWrapper>
         <Builder>

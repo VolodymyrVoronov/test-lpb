@@ -53,7 +53,7 @@ const Start = () => {
             <ol className="mt-4 flex flex-col gap-3 pl-0">
               <li className="flex items-center gap-2">
                 <Layout className="size-5 text-blue-500" />
-                Intuitive drag-and-drop editor
+                Intuitive visual editor
               </li>
               <li className="flex items-center gap-2">
                 <Smartphone className="size-5 text-purple-500" />

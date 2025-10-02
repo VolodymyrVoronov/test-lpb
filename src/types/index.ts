@@ -92,6 +92,11 @@ export interface IBuilderItemBase {
 export interface IBuilderItemCollapse extends IBuilderItemBase {
   type: "collapse";
   entity: "one" | "multiple";
+  view?:
+    | "accordion-simple"
+    | "accordion-with-arrows"
+    | "accordion-with-plus-minus"
+    | "accordion-tight";
   content: {
     id: string;
     title: string;
