@@ -1,19 +1,29 @@
+import { lazy, Suspense } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/store/app";
 
 import MainLayout from "@/layouts/MainLayout";
 
-import AccordionBuilderItems from "@/components/AccordionBuilderItems";
 import Builder from "@/components/Builder";
 import BuilderItem from "@/components/BuilderItem";
 import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
-import ContainerAlignmentSettings from "@/components/ContainerAligmentSettings";
 import Accordion from "@/components/default-daisyui/Accordion";
 import LeftSide from "@/components/LeftSide";
-import MainHeader from "@/components/MainHeader";
 import RightSide from "@/components/RightSide";
+import Spinner from "@/components/Spinner";
+
+const AccordionBuilderItems = lazy(
+  () => import("@/components/AccordionBuilderItems"),
+);
+const ContainerAlignmentSettings = lazy(
+  () => import("@/components/ContainerAligmentSettings"),
+);
+const ContainerMarginPaddingSettings = lazy(
+  () => import("@/components/ContainerMarginPaddingSettings"),
+);
+const MainHeader = lazy(() => import("@/components/MainHeader"));
 
 const Main = () => {
   const [items, selectedItem, addBuilderItem, selectItem] = useAppStore(
@@ -27,10 +37,28 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <MainHeader />
+      <Suspense
+        fallback={
+          <Spinner
+            wrapperClassName="h-full flex items-center justify-center min-h-[44px]"
+            loaderClassName="size-5 text-primary"
+          />
+        }
+      >
+        <MainHeader />
+      </Suspense>
 
       <LeftSide>
-        <AccordionBuilderItems addBuilderItem={addBuilderItem} />
+        <Suspense
+          fallback={
+            <Spinner
+              wrapperClassName="h-full flex items-center justify-center mt-5"
+              loaderClassName="size-5 text-primary"
+            />
+          }
+        >
+          <AccordionBuilderItems addBuilderItem={addBuilderItem} />
+        </Suspense>
       </LeftSide>
 
       <BuilderWrapper>
@@ -54,7 +82,18 @@ const Main = () => {
       </BuilderWrapper>
 
       <RightSide>
-        <ContainerAlignmentSettings />
+        <Suspense
+          fallback={
+            <Spinner
+              wrapperClassName="h-full flex items-center justify-center mt-5"
+              loaderClassName="size-5 text-primary"
+            />
+          }
+        >
+          <ContainerAlignmentSettings />
+          <ContainerMarginPaddingSettings key="margin" type="margin" />
+          <ContainerMarginPaddingSettings key="padding" type="padding" />
+        </Suspense>
       </RightSide>
 
       <div className="bg-pink-400">Footer</div>

@@ -53,15 +53,15 @@ const BuilderItem = ({
     color: "#000000",
   };
 
-  const marginTop = container?.margin[0];
-  const marginBottom = container?.margin[1];
-  const marginLeft = container?.margin[2];
-  const marginRight = container?.margin[3];
+  const marginTop = container?.margin[0] || 0;
+  const marginRight = container?.margin[1] || 0;
+  const marginBottom = container?.margin[2] || 0;
+  const marginLeft = container?.margin[3] || 0;
 
-  const paddingTop = container?.padding[0];
-  const paddingBottom = container?.padding[1];
-  const paddingLeft = container?.padding[2];
-  const paddingRight = container?.padding[3];
+  const paddingTop = container?.padding[0] || 0;
+  const paddingRight = container?.padding[1] || 0;
+  const paddingBottom = container?.padding[2] || 0;
+  const paddingLeft = container?.padding[3] || 0;
 
   return (
     <div
@@ -75,8 +75,14 @@ const BuilderItem = ({
           justifyContent: "center",
           alignItems: `${container?.contentAlignment}`,
           background: "",
-          margin: `${marginTop} ${marginRight} ${marginBottom} ${marginLeft}`,
-          padding: `${paddingTop} ${paddingRight} ${paddingBottom} ${paddingLeft}`,
+          marginTop: `${marginTop}px`,
+          marginRight: `${marginRight}px`,
+          marginBottom: `${marginBottom}px`,
+          marginLeft: `${marginLeft}px`,
+          paddingTop: `${paddingTop}px`,
+          paddingRight: `${paddingRight}px`,
+          paddingBottom: `${paddingBottom}px`,
+          paddingLeft: `${paddingLeft}px`,
         }}
       >
         {children}
