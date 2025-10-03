@@ -55,7 +55,19 @@ const BuilderItem = ({
       ref={setNodeRef}
       style={{ position: "relative", ...builderItemWrapper }}
     >
-      {children}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "",
+          background: "",
+          margin: "",
+          padding: "",
+        }}
+      >
+        {children}
+      </div>
 
       <div
         style={{

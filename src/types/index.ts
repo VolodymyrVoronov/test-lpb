@@ -87,6 +87,7 @@ export type TableSize =
 
 export interface IBuilderItemBase {
   id: string;
+  container?: IBuilderItemContainer;
 }
 
 export interface IBuilderItemCollapse extends IBuilderItemBase {
@@ -401,9 +402,10 @@ export type IBuilderItem =
 
 export type ContentAlignment = "left" | "center" | "right";
 export type Margin = [number, number, number, number];
+export type Padding = [number, number, number, number];
 export interface IBackgroundColor {
-  color: string;
-  opacity: number;
+  color?: string;
+  opacity?: number;
 }
 export type BackgroundPosition =
   | "center"
@@ -418,31 +420,17 @@ export type BackgroundPosition =
 export type BackgroundSize = "cover" | "contain" | "auto" | string;
 
 export interface IBackgroundImage {
-  image: string;
-  position: BackgroundPosition;
-  size: BackgroundSize;
+  image?: string;
+  position?: BackgroundPosition;
+  size?: BackgroundSize;
 }
 
 export type Background = IBackgroundColor | IBackgroundImage;
 
-export interface IBuilderItemContainer extends IBuilderItemBase {
+export interface IBuilderItemContainer {
   type: "container";
   contentAlignment: ContentAlignment;
   margin: Margin;
-  background: Background;
-  content: string;
-}
-
-export interface IBuilderItemFlex extends IBuilderItemBase {
-  type: "flex";
-  content: string;
-  margin: Margin;
-  background: Background;
-}
-
-export interface IBuilderItemGrid extends IBuilderItemBase {
-  type: "grid";
-  content: string;
-  margin: Margin;
+  padding: Padding;
   background: Background;
 }

@@ -9,9 +9,10 @@ import Builder from "@/components/Builder";
 import BuilderItem from "@/components/BuilderItem";
 import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
+import Accordion from "@/components/default-daisyui/Accordion";
 import LeftSide from "@/components/LeftSide";
 import MainHeader from "@/components/MainHeader";
-import Accordion from "@/components/default-daisyui/Accordion";
+import RightSide from "@/components/RightSide";
 
 const Main = () => {
   const [items, selectedItem, addBuilderItem, selectItem] = useAppStore(
@@ -49,7 +50,7 @@ const Main = () => {
         </Builder>
       </BuilderWrapper>
 
-      <div className="bg-yellow-400">Right</div>
+      <RightSide>Right</RightSide>
       <div className="bg-pink-400">Footer</div>
     </MainLayout>
   );

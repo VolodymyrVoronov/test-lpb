@@ -1,5 +1,7 @@
 import { Plus } from "lucide-react";
 
+import { DEFAULT_CONTAINER } from "@/constants";
+import { getUUID } from "@/helpers";
 import type { IBuilderItem, IBuilderItemCollapse } from "@/types";
 
 import {
@@ -44,17 +46,17 @@ const accordionBuilderItems: {
 
 const accordionDefaultData: IBuilderItemCollapse["content"] = [
   {
-    id: crypto.randomUUID(),
+    id: getUUID(),
     title: "How do I create an account?",
     text: 'Click the "Sign Up" button in the top right corner and follow the registration process.',
   },
   {
-    id: crypto.randomUUID(),
+    id: getUUID(),
     title: "I forgot my password. What should I do?",
     text: 'Click on "Forgot Password" on the login page and follow the instructions sent to your email.',
   },
   {
-    id: crypto.randomUUID(),
+    id: getUUID(),
     title: "How do I update my profile information?",
     text: 'Go to "My Account" settings and select "Edit Profile" to make changes.',
   },
@@ -69,11 +71,12 @@ const AccordionBuilderItems = ({
 }: IAccordionBuilderItemsProps) => {
   const onAddButtonClick = (view: IBuilderItemCollapse["view"]): void => {
     const newAccordion: IBuilderItemCollapse = {
-      id: crypto.randomUUID(),
+      id: getUUID(),
       type: "collapse",
       entity: "multiple",
       view,
       content: accordionDefaultData,
+      container: DEFAULT_CONTAINER,
     };
 
     addBuilderItem(newAccordion);

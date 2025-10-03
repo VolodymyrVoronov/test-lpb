@@ -14,3 +14,5 @@ export const calculateContainerWidth = (device?: Device): string => {
       return "w-full";
   }
 };
+
+export const getUUID = (): string => crypto.randomUUID();
