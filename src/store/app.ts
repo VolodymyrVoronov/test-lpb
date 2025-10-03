@@ -52,7 +52,6 @@ export const useAppStore = create(
 
           selectItem: (id) => {
             const { items, selectedItem } = get();
-
             const item = items.find((i) => i.id === id);
 
             if (id === selectedItem?.id) {

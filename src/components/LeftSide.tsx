@@ -5,7 +5,7 @@ interface ILeftSideProps {
 }
 
 const LeftSide = ({ children }: ILeftSideProps) => {
-  return <div className="flex flex-col gap-2 px-1">{children}</div>;
+  return <div className="flex flex-col gap-2 p-1">{children}</div>;
 };
 
 export default LeftSide;
