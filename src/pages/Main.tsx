@@ -9,6 +9,7 @@ import Builder from "@/components/Builder";
 import BuilderItem from "@/components/BuilderItem";
 import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
+import ContainerAlignmentSettings from "@/components/ContainerAligmentSettings";
 import Accordion from "@/components/default-daisyui/Accordion";
 import LeftSide from "@/components/LeftSide";
 import MainHeader from "@/components/MainHeader";
@@ -27,6 +28,7 @@ const Main = () => {
   return (
     <MainLayout>
       <MainHeader />
+
       <LeftSide>
         <AccordionBuilderItems addBuilderItem={addBuilderItem} />
       </LeftSide>
@@ -38,6 +40,7 @@ const Main = () => {
               <BuilderItem
                 key={item.id}
                 id={item.id}
+                container={item.container}
                 isSelected={item.id === selectedItem?.id}
                 onClick={() => selectItem(item.id)}
               >
@@ -50,7 +53,10 @@ const Main = () => {
         </Builder>
       </BuilderWrapper>
 
-      <RightSide>Right</RightSide>
+      <RightSide>
+        <ContainerAlignmentSettings />
+      </RightSide>
+
       <div className="bg-pink-400">Footer</div>
     </MainLayout>
   );

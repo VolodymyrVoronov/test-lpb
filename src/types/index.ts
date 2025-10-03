@@ -400,7 +400,7 @@ export type IBuilderItem =
   | IBuilderMockupPhone
   | IBuilderMockupWindow;
 
-export type ContentAlignment = "left" | "center" | "right";
+export type ContentAlignment = "flex-start" | "center" | "flex-end";
 export type Margin = [number, number, number, number];
 export type Padding = [number, number, number, number];
 export interface IBackgroundColor {

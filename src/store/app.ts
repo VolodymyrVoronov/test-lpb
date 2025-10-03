@@ -5,7 +5,13 @@ import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 import { LOCAL_STORAGE_KEY, STORAGE_HISTORY_LIMIT } from "@/constants";
-import type { Device, IBuilderItem } from "@/types";
+import type {
+  ContentAlignment,
+  Device,
+  IBuilderItem,
+  Margin,
+  Padding,
+} from "@/types";
 
 export interface IAppStore {
   device: Device;
@@ -18,6 +24,9 @@ export interface IAppActions {
   setItems: (items: IBuilderItem[]) => void;
   addBuilderItem: (item: IBuilderItem) => void;
   selectItem: (id: string) => void;
+  setContainerAlignment: (id: string, alignment: ContentAlignment) => void;
+  setContainerMargin: (id: string, margin: Margin) => void;
+  setContainerPadding: (id: string, padding: Padding) => void;
 }
 
 export const useAppStore = create(
@@ -70,6 +79,60 @@ export const useAppStore = create(
               );
             }
           },
+
+          setContainerAlignment: (id, alignment) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.contentAlignment = alignment;
+                  selectedItem.container.contentAlignment = alignment;
+                }
+              }),
+            ),
+
+          setContainerMargin: (id, margin) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.margin = margin;
+                  selectedItem.container.margin = margin;
+                }
+              }),
+            ),
+
+          setContainerPadding: (id, padding) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.padding = padding;
+                  selectedItem.container.padding = padding;
+                }
+              }),
+            ),
         })),
         {
           partialize: (state) => {
@@ -80,6 +143,9 @@ export const useAppStore = create(
               setItems,
               addBuilderItem,
               selectItem,
+              setContainerAlignment,
+              setContainerMargin,
+              setContainerPadding,
             } = state;
 
             return {
@@ -89,6 +155,9 @@ export const useAppStore = create(
               setItems,
               addBuilderItem,
               selectItem,
+              setContainerAlignment,
+              setContainerMargin,
+              setContainerPadding,
             };
           },
         },

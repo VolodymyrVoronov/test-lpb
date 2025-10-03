@@ -1,4 +1,5 @@
 import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import {
   GripVertical,
   SquareDashedMousePointer,
@@ -6,10 +7,11 @@ import {
 } from "lucide-react";
 import { type ReactNode } from "react";
 
-import { CSS } from "@dnd-kit/utilities";
+import type { IBuilderItem } from "@/types";
 
 interface IBuilderItemProps {
   id: string;
+  container?: IBuilderItem["container"];
   isSelected?: boolean;
 
   onClick?: () => void;
@@ -22,6 +24,7 @@ const primaryColorDim = "#ff97cd6e";
 
 const BuilderItem = ({
   id,
+  container,
   isSelected,
 
   onClick,
@@ -50,6 +53,16 @@ const BuilderItem = ({
     color: "#000000",
   };
 
+  const marginTop = container?.margin[0];
+  const marginBottom = container?.margin[1];
+  const marginLeft = container?.margin[2];
+  const marginRight = container?.margin[3];
+
+  const paddingTop = container?.padding[0];
+  const paddingBottom = container?.padding[1];
+  const paddingLeft = container?.padding[2];
+  const paddingRight = container?.padding[3];
+
   return (
     <div
       ref={setNodeRef}
@@ -60,10 +73,10 @@ const BuilderItem = ({
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          alignItems: "",
+          alignItems: `${container?.contentAlignment}`,
           background: "",
-          margin: "",
-          padding: "",
+          margin: `${marginTop} ${marginRight} ${marginBottom} ${marginLeft}`,
+          padding: `${paddingTop} ${paddingRight} ${paddingBottom} ${paddingLeft}`,
         }}
       >
         {children}
