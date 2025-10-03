@@ -5,36 +5,29 @@ import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 import { LOCAL_STORAGE_KEY, STORAGE_HISTORY_LIMIT } from "@/constants";
-import type { Device } from "@/types";
+import type { Device, IBuilderItem } from "@/types";
 
 export interface IAppStore {
   device: Device;
-  items: { id: string; content: string }[];
+  items: IBuilderItem[];
+  selectedItem: IBuilderItem | null;
 }
 
 export interface IAppActions {
   setDevice: (device: Device) => void;
-  setItems: (items: { id: string; content: string }[]) => void;
+  setItems: (items: IBuilderItem[]) => void;
+  addBuilderItem: (item: IBuilderItem) => void;
+  selectItem: (id: string) => void;
 }
 
 export const useAppStore = create(
   persist(
     devtools(
       temporal(
-        immer<IAppStore & IAppActions>((set) => ({
+        immer<IAppStore & IAppActions>((set, get) => ({
           device: "desktop",
-          items: [
-            { id: "item-1", content: "Item 1" },
-            { id: "item-2", content: "Item 2" },
-            { id: "item-3", content: "Item 3" },
-            { id: "item-4", content: "Item 4" },
-            { id: "item-5", content: "Item 5" },
-            { id: "item-6", content: "Item 6" },
-            { id: "item-7", content: "Item 7" },
-            { id: "item-8", content: "Item 8" },
-            { id: "item-9", content: "Item 9" },
-            { id: "item-10", content: "Item 10" },
-          ],
+          items: [],
+          selectedItem: null,
 
           setDevice: (device) =>
             set(
@@ -49,15 +42,54 @@ export const useAppStore = create(
                 state.items = items;
               }),
             ),
+
+          addBuilderItem: (item) =>
+            set(
+              produce((state) => {
+                state.items.push(item);
+              }),
+            ),
+
+          selectItem: (id) => {
+            const { items, selectedItem } = get();
+
+            const item = items.find((i) => i.id === id);
+
+            if (id === selectedItem?.id) {
+              set(
+                produce((state) => {
+                  state.selectedItem = null;
+                }),
+              );
+            }
+
+            if (item && item.id !== selectedItem?.id) {
+              set(
+                produce((state) => {
+                  state.selectedItem = item;
+                }),
+              );
+            }
+          },
         })),
         {
           partialize: (state) => {
-            const { items, setDevice, setItems } = state;
+            const {
+              items,
+              selectedItem,
+              setDevice,
+              setItems,
+              addBuilderItem,
+              selectItem,
+            } = state;
 
             return {
               items,
+              selectedItem,
               setDevice,
               setItems,
+              addBuilderItem,
+              selectItem,
             };
           },
         },

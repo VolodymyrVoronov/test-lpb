@@ -1,13 +1,33 @@
 import { useSortable } from "@dnd-kit/sortable";
+import {
+  GripVertical,
+  SquareDashedMousePointer,
+  SquareMousePointer,
+} from "lucide-react";
+import { type ReactNode } from "react";
+
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical } from "lucide-react";
 
 interface IBuilderItemProps {
   id: string;
-  content: string;
+  isSelected?: boolean;
+
+  onClick?: () => void;
+
+  children: ReactNode;
 }
 
-const BuilderItem = ({ id, content }: IBuilderItemProps) => {
+const primaryColor = "#ff97cc";
+const primaryColorDim = "#ff97cd6e";
+
+const BuilderItem = ({
+  id,
+  isSelected,
+
+  onClick,
+
+  children,
+}: IBuilderItemProps) => {
   const {
     attributes,
     listeners,
@@ -15,22 +35,18 @@ const BuilderItem = ({ id, content }: IBuilderItemProps) => {
     setActivatorNodeRef,
     transform,
     transition,
+    isDragging,
   } = useSortable({ id });
 
   const builderItemWrapper = {
-    border: "1px solid #ff97cc",
+    outline: isSelected ? `1px dashed ${primaryColor}` : "",
     transform: CSS.Transform.toString(transform),
     transition,
-    height: "250px",
   };
 
-  const builderItemDragButton = {
-    transform: "translateX(50%) translateY(-50%)",
-    top: "50%",
-    right: 0,
-    cursor: "grab",
+  const builderItemButton = {
     padding: "4px",
-    background: "#ff97cc",
+    background: primaryColor,
     color: "#000000",
   };
 
@@ -39,19 +55,44 @@ const BuilderItem = ({ id, content }: IBuilderItemProps) => {
       ref={setNodeRef}
       style={{ position: "relative", ...builderItemWrapper }}
     >
-      {content}
+      {children}
 
-      <button
-        ref={setActivatorNodeRef}
-        {...listeners}
-        {...attributes}
+      <div
         style={{
           position: "absolute",
-          ...builderItemDragButton,
+          top: 0,
+          right: 0,
+          display: "flex",
+          gap: 4,
         }}
       >
-        <GripVertical size={14} />
-      </button>
+        <button
+          style={{
+            cursor: "pointer",
+            ...builderItemButton,
+            background: isSelected ? primaryColor : primaryColorDim,
+          }}
+          onClick={onClick}
+        >
+          {isSelected ? (
+            <SquareMousePointer size={14} />
+          ) : (
+            <SquareDashedMousePointer size={14} />
+          )}
+        </button>
+
+        <button
+          ref={setActivatorNodeRef}
+          {...listeners}
+          {...attributes}
+          style={{
+            cursor: isDragging ? "grabbing" : "grab",
+            ...builderItemButton,
+          }}
+        >
+          <GripVertical size={14} />
+        </button>
+      </div>
     </div>
   );
 };

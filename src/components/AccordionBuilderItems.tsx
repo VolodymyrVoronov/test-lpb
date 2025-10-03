@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 
-import type { IBuilderItemCollapse } from "@/types";
+import type { IBuilderItem, IBuilderItemCollapse } from "@/types";
 
 import {
   Tooltip,
@@ -60,7 +60,13 @@ const accordionDefaultData: IBuilderItemCollapse["content"] = [
   },
 ];
 
-const AccordionBuilderItems = () => {
+interface IAccordionBuilderItemsProps {
+  addBuilderItem: (item: IBuilderItem) => void;
+}
+
+const AccordionBuilderItems = ({
+  addBuilderItem,
+}: IAccordionBuilderItemsProps) => {
   const onAddButtonClick = (view: IBuilderItemCollapse["view"]): void => {
     const newAccordion: IBuilderItemCollapse = {
       id: crypto.randomUUID(),
@@ -70,7 +76,7 @@ const AccordionBuilderItems = () => {
       content: accordionDefaultData,
     };
 
-    console.log(newAccordion);
+    addBuilderItem(newAccordion);
   };
 
   return (

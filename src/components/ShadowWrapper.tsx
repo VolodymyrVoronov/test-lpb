@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useShallow } from "zustand/react/shallow";
 
-import { useAppStore } from "@/store/app";
-import { cn } from "@/lib/utils";
 import { calculateContainerWidth } from "@/helpers";
+import { cn } from "@/lib/utils";
+import { useAppStore } from "@/store/app";
 
 interface ShadowWrapperProps {
   children: React.ReactNode;
@@ -39,6 +39,14 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
       setMountNode(container);
     }
   }, []);
+
+  // useEffect(() => {
+  //   if (shadowRootRef.current) {
+  //     const builder = shadowRootRef.current.getElementById("builder");
+
+  //     console.log(builder?.innerHTML);
+  //   }
+  // }, [mountNode]);
 
   return (
     <div

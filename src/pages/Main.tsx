@@ -11,22 +11,39 @@ import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
 import LeftSide from "@/components/LeftSide";
 import MainHeader from "@/components/MainHeader";
+import Accordion from "@/components/default-daisyui/Accordion";
 
 const Main = () => {
-  const [items] = useAppStore(useShallow((state) => [state.items]));
+  const [items, selectedItem, addBuilderItem, selectItem] = useAppStore(
+    useShallow((state) => [
+      state.items,
+      state.selectedItem,
+      state.addBuilderItem,
+      state.selectItem,
+    ]),
+  );
 
   return (
     <MainLayout>
       <MainHeader />
       <LeftSide>
-        <AccordionBuilderItems />
+        <AccordionBuilderItems addBuilderItem={addBuilderItem} />
       </LeftSide>
 
       <BuilderWrapper>
         <Builder>
           <BuilderItems>
             {items.map((item) => (
-              <BuilderItem key={item.id} id={item.id} content={item.content} />
+              <BuilderItem
+                key={item.id}
+                id={item.id}
+                isSelected={item.id === selectedItem?.id}
+                onClick={() => selectItem(item.id)}
+              >
+                {item.type === "collapse" && (
+                  <Accordion key={item.id} {...item} />
+                )}
+              </BuilderItem>
             ))}
           </BuilderItems>
         </Builder>
