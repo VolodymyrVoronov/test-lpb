@@ -9,6 +9,7 @@ import {
   SquareArrowUpRight,
   SquareSquare,
 } from "lucide-react";
+import { useMemo } from "react";
 
 import type { BackgroundPosition } from "@/types";
 
@@ -27,91 +28,82 @@ const ContainerBgImagePositionButtons = ({
 
   onBgImagePositionChange,
 }: IContainerBgImagePositionButtonsProps) => {
+  const bgPositions = useMemo(
+    () => [
+      {
+        id: "top left",
+        icon: <SquareArrowUpLeft className="size-6" />,
+        label: "Top left",
+        onClick: () => onBgImagePositionChange(id, "top left"),
+      },
+      {
+        id: "top",
+        icon: <SquareArrowUp className="size-6" />,
+        label: "Top",
+        onClick: () => onBgImagePositionChange(id, "top"),
+      },
+      {
+        id: "top right",
+        icon: <SquareArrowUpRight className="size-6" />,
+        label: "Top right",
+        onClick: () => onBgImagePositionChange(id, "top right"),
+      },
+      {
+        id: "left",
+        icon: <SquareArrowLeft className="size-6" />,
+        label: "Left",
+        onClick: () => onBgImagePositionChange(id, "left"),
+      },
+      {
+        id: "center",
+        icon: <SquareSquare className="size-6" />,
+        label: "Center",
+        onClick: () => onBgImagePositionChange(id, "center"),
+      },
+      {
+        id: "right",
+        icon: <SquareArrowRight className="size-6" />,
+        label: "Right",
+        onClick: () => onBgImagePositionChange(id, "right"),
+      },
+      {
+        id: "bottom left",
+        icon: <SquareArrowDownLeft className="size-6" />,
+        label: "Bottom left",
+        onClick: () => onBgImagePositionChange(id, "bottom left"),
+      },
+      {
+        id: "bottom",
+        icon: <SquareArrowDown className="size-6" />,
+        label: "Bottom",
+        onClick: () => onBgImagePositionChange(id, "bottom"),
+      },
+      {
+        id: "bottom right",
+        icon: <SquareArrowDownRight className="size-6" />,
+        label: "Bottom right",
+        onClick: () => onBgImagePositionChange(id, "bottom right"),
+      },
+    ],
+    [id, onBgImagePositionChange],
+  );
+
   return (
     <div className="flex flex-col gap-1">
       <span className="text-xs">Position:</span>
 
       <div className="grid grid-cols-3 grid-rows-3 gap-1">
-        <Button
-          size="icon"
-          variant={selectedPosition === "top left" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "top left")}
-        >
-          <SquareArrowUpLeft className="size-6" />
-          <span className="sr-only">Top left</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "top" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "top")}
-        >
-          <SquareArrowUp className="size-6" />
-          <span className="sr-only">Top</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "top right" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "top right")}
-        >
-          <SquareArrowUpRight className="size-6" />
-          <span className="sr-only">Top right</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "left" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "left")}
-        >
-          <SquareArrowLeft className="size-6" />
-          <span className="sr-only">Left</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "center" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "center")}
-        >
-          <SquareSquare className="size-6" />
-          <span className="sr-only">Center</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "right" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "right")}
-        >
-          <SquareArrowRight className="size-6" />
-          <span className="sr-only">Right</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "bottom left" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "bottom left")}
-        >
-          <SquareArrowDownLeft className="size-6" />
-          <span className="sr-only">Bottom left</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "bottom" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "bottom")}
-        >
-          <SquareArrowDown className="size-6" />
-          <span className="sr-only">Bottom</span>
-        </Button>
-
-        <Button
-          size="icon"
-          variant={selectedPosition === "bottom right" ? "default" : "outline"}
-          onClick={() => onBgImagePositionChange(id, "bottom right")}
-        >
-          <SquareArrowDownRight className="size-6" />
-          <span className="sr-only">Bottom right</span>
-        </Button>
+        {bgPositions.map(({ id, icon, label, onClick }) => (
+          <Button
+            key={id}
+            size="icon"
+            variant={selectedPosition === id ? "default" : "outline"}
+            onClick={onClick}
+          >
+            {icon}
+            <span className="sr-only">{label}</span>
+          </Button>
+        ))}
       </div>
     </div>
   );
