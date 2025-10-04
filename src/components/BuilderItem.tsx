@@ -68,8 +68,6 @@ const BuilderItem = ({
       ? `${container?.background?.size}%`
       : container?.background?.size;
 
-  console.log(bgSize);
-
   return (
     <div
       ref={setNodeRef}
