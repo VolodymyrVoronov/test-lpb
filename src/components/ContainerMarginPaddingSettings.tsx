@@ -66,7 +66,7 @@ const ContainerMarginPaddingSettings = ({
   };
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 p-1">
       <p className="flex flex-row items-center gap-1 font-semibold">
         {type === "margin" ? "Margin" : "Padding"}
 

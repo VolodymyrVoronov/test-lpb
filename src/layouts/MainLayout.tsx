@@ -14,7 +14,9 @@ const MainLayout = ({
       <main className="flex h-full w-full justify-center overflow-auto [grid-area:builder]">
         {builder}
       </main>
-      <aside className="border-l [grid-area:right]">{right}</aside>
+      <aside className="overflow-auto border-l [grid-area:right]">
+        {right}
+      </aside>
       <footer className="border-t [grid-area:footer]">{footer}</footer>
     </div>
   );

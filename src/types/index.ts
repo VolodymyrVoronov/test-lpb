@@ -425,7 +425,7 @@ export interface IBackgroundImage {
   size?: BackgroundSize;
 }
 
-export type Background = IBackgroundColor | IBackgroundImage;
+export type Background = IBackgroundColor & IBackgroundImage;
 
 export interface IBuilderItemContainer {
   type: "container";

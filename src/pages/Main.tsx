@@ -13,6 +13,7 @@ import Accordion from "@/components/default-daisyui/Accordion";
 import LeftSide from "@/components/LeftSide";
 import RightSide from "@/components/RightSide";
 import Spinner from "@/components/Spinner";
+import { Separator } from "@/components/ui/separator";
 
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),
@@ -24,6 +25,9 @@ const ContainerMarginPaddingSettings = lazy(
   () => import("@/components/ContainerMarginPaddingSettings"),
 );
 const MainHeader = lazy(() => import("@/components/MainHeader"));
+const ContainerBgImageSettings = lazy(
+  () => import("@/components/ContainerBgImageSettings"),
+);
 
 const Main = () => {
   const [items, selectedItem, addBuilderItem, selectItem] = useAppStore(
@@ -91,8 +95,12 @@ const Main = () => {
           }
         >
           <ContainerAlignmentSettings />
+          <Separator />
           <ContainerMarginPaddingSettings key="margin" type="margin" />
+          <Separator />
           <ContainerMarginPaddingSettings key="padding" type="padding" />
+          <Separator />
+          <ContainerBgImageSettings />
         </Suspense>
       </RightSide>
 
