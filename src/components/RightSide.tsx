@@ -5,7 +5,7 @@ interface IRightSideProps {
 }
 
 const RightSide = ({ children }: IRightSideProps) => {
-  return <div className="flex flex-col gap-2 overflow-hidden">{children}</div>;
+  return <div className="flex flex-col overflow-hidden">{children}</div>;
 };
 
 export default RightSide;
