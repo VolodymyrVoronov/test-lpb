@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import { memo } from "react";
 
 import { DEFAULT_CONTAINER } from "@/constants";
 import { getUUID } from "@/helpers";
@@ -107,4 +108,4 @@ const AccordionBuilderItems = ({
   );
 };
 
-export default AccordionBuilderItems;
+export default memo(AccordionBuilderItems);

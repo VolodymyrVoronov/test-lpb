@@ -1,21 +1,36 @@
+import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/store/app";
-import ImageUploader from "./ImageUploader";
+
 import ContainerBgImagePositionButtons from "./ContainerBgImagePositionButtons";
+import ContainerBgImageSize from "./ContainerBgImageSize";
+import ImageUploader from "./ImageUploader";
 
 const ContainerBgImageSettings = () => {
-  const [selectedItem, setBgImage, setBgImagePosition, deleteBgImage] =
-    useAppStore(
-      useShallow((state) => [
-        state.selectedItem,
-        state.setBgImage,
-        state.setBgImagePosition,
-        state.deleteBgImage,
-      ]),
-    );
+  const [
+    id,
+    image,
+    position,
+    size,
+    setBgImage,
+    setBgImagePosition,
+    setBgImageSize,
+    deleteBgImage,
+  ] = useAppStore(
+    useShallow((state) => [
+      state.selectedItem?.id,
+      state.selectedItem?.container?.background.image,
+      state.selectedItem?.container?.background.position,
+      state.selectedItem?.container?.background.size,
+      state.setBgImage,
+      state.setBgImagePosition,
+      state.setBgImageSize,
+      state.deleteBgImage,
+    ]),
+  );
 
-  if (!selectedItem) return null;
+  if (!id) return null;
 
   return (
     <div className="flex flex-col gap-1 p-1">
@@ -25,24 +40,30 @@ const ContainerBgImageSettings = () => {
 
       <div className="flex flex-col gap-2">
         <ImageUploader
-          id={selectedItem.id}
-          image={selectedItem.container?.background.image}
+          id={id}
+          image={image}
           onUpload={setBgImage}
           onDelete={deleteBgImage}
         />
 
-        <div className="flex flex-row gap-5">
-          <ContainerBgImagePositionButtons
-            id={selectedItem.id}
-            selectedPosition={selectedItem.container?.background.position}
-            onBgImagePositionChange={setBgImagePosition}
-          />
+        {image ? (
+          <div className="grid grid-cols-2 gap-2">
+            <ContainerBgImagePositionButtons
+              id={id}
+              selectedPosition={position}
+              onBgImagePositionChange={setBgImagePosition}
+            />
 
-          <div>ASD</div>
-        </div>
+            <ContainerBgImageSize
+              id={id}
+              size={size}
+              onBgImageSizeChange={setBgImageSize}
+            />
+          </div>
+        ) : null}
       </div>
     </div>
   );
 };
 
-export default ContainerBgImageSettings;
+export default memo(ContainerBgImageSettings);

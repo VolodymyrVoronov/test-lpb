@@ -21,8 +21,11 @@ const AccordionBuilderItems = lazy(
 const ContainerAlignmentSettings = lazy(
   () => import("@/components/ContainerAligmentSettings"),
 );
-const ContainerMarginPaddingSettings = lazy(
-  () => import("@/components/ContainerMarginPaddingSettings"),
+const ContainerMarginSettings = lazy(
+  () => import("@/components/ContainerMarginSettings"),
+);
+const ContainerPaddingSettings = lazy(
+  () => import("@/components/ContainerPaddingSettings"),
 );
 const MainHeader = lazy(() => import("@/components/MainHeader"));
 const ContainerBgImageSettings = lazy(
@@ -30,10 +33,10 @@ const ContainerBgImageSettings = lazy(
 );
 
 const Main = () => {
-  const [items, selectedItem, addBuilderItem, selectItem] = useAppStore(
+  const [items, id, addBuilderItem, selectItem] = useAppStore(
     useShallow((state) => [
       state.items,
-      state.selectedItem,
+      state.selectedItem?.id,
       state.addBuilderItem,
       state.selectItem,
     ]),
@@ -73,7 +76,7 @@ const Main = () => {
                 key={item.id}
                 id={item.id}
                 container={item.container}
-                isSelected={item.id === selectedItem?.id}
+                isSelected={item.id === id}
                 onClick={() => selectItem(item.id)}
               >
                 {item.type === "collapse" && (
@@ -96,11 +99,12 @@ const Main = () => {
         >
           <ContainerAlignmentSettings />
           <Separator />
-          <ContainerMarginPaddingSettings key="margin" type="margin" />
+          <ContainerMarginSettings />
           <Separator />
-          <ContainerMarginPaddingSettings key="padding" type="padding" />
+          <ContainerPaddingSettings />
           <Separator />
           <ContainerBgImageSettings />
+          <Separator />
         </Suspense>
       </RightSide>
 

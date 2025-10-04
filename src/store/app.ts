@@ -7,6 +7,7 @@ import { immer } from "zustand/middleware/immer";
 import { LOCAL_STORAGE_KEY, STORAGE_HISTORY_LIMIT } from "@/constants";
 import type {
   BackgroundPosition,
+  BackgroundSize,
   ContentAlignment,
   Device,
   IBuilderItem,
@@ -30,6 +31,7 @@ export interface IAppActions {
   setContainerPadding: (id: string, padding: Padding) => void;
   setBgImage: (id: string, image: string) => void;
   setBgImagePosition: (id: string, position: BackgroundPosition) => void;
+  setBgImageSize: (id: string, size: BackgroundSize) => void;
   deleteBgImage: (id: string) => void;
 }
 
@@ -156,6 +158,42 @@ export const useAppStore = create(
               }),
             ),
 
+          setBgImagePosition: (id, position) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.background.position = position;
+                  selectedItem.container.background.position = position;
+                }
+              }),
+            ),
+
+          setBgImageSize: (id, size) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.background.size = size;
+                  selectedItem.container.background.size = size;
+                }
+              }),
+            ),
+
           deleteBgImage: (id) =>
             set(
               produce((state: IAppStore) => {
@@ -175,24 +213,6 @@ export const useAppStore = create(
                 }
               }),
             ),
-
-          setBgImagePosition: (id, position) =>
-            set(
-              produce((state: IAppStore) => {
-                const { items, selectedItem } = state;
-                const item = items.find((i) => i.id === id);
-
-                if (
-                  item &&
-                  item.container &&
-                  selectedItem &&
-                  selectedItem.container
-                ) {
-                  item.container.background.position = position;
-                  selectedItem.container.background.position = position;
-                }
-              }),
-            ),
         })),
         {
           partialize: (state) => {
@@ -208,6 +228,7 @@ export const useAppStore = create(
               setContainerPadding,
               setBgImage,
               setBgImagePosition,
+              setBgImageSize,
               deleteBgImage,
             } = state;
 
@@ -223,6 +244,7 @@ export const useAppStore = create(
               setContainerPadding,
               setBgImage,
               setBgImagePosition,
+              setBgImageSize,
               deleteBgImage,
             };
           },

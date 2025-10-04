@@ -1,4 +1,5 @@
 import { Redo2, Undo2 } from "lucide-react";
+import { memo } from "react";
 
 import { useAppStore } from "@/store/app";
 
@@ -45,4 +46,4 @@ const UndoRedoButtons = () => {
   );
 };
 
-export default UndoRedoButtons;
+export default memo(UndoRedoButtons);

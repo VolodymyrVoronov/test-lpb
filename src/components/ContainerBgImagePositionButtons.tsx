@@ -9,7 +9,7 @@ import {
   SquareArrowUpRight,
   SquareSquare,
 } from "lucide-react";
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 
 import type { BackgroundPosition } from "@/types";
 
@@ -109,4 +109,4 @@ const ContainerBgImagePositionButtons = ({
   );
 };
 
-export default ContainerBgImagePositionButtons;
+export default memo(ContainerBgImagePositionButtons);

@@ -3,6 +3,7 @@ import {
   AlignHorizontalSpaceAround,
   AlignStartVertical,
 } from "lucide-react";
+import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/store/app";
@@ -17,14 +18,18 @@ import {
 import { Button } from "./ui/button";
 
 const ContainerAlignmentSettings = () => {
-  const [selectedItem, setContainerAlignment] = useAppStore(
-    useShallow((state) => [state.selectedItem, state.setContainerAlignment]),
+  const [id, contentAlignment, setContainerAlignment] = useAppStore(
+    useShallow((state) => [
+      state.selectedItem?.id,
+      state.selectedItem?.container?.contentAlignment,
+      state.setContainerAlignment,
+    ]),
   );
 
-  if (!selectedItem) return null;
+  if (!id) return null;
 
   const onAlignmentButtonClick = (alignment: ContentAlignment): void => {
-    setContainerAlignment(selectedItem.id, alignment);
+    setContainerAlignment(id, alignment);
   };
 
   return (
@@ -38,9 +43,7 @@ const ContainerAlignmentSettings = () => {
               <Button
                 size="icon"
                 variant={
-                  selectedItem.container?.contentAlignment === "flex-start"
-                    ? "default"
-                    : "outline"
+                  contentAlignment === "flex-start" ? "default" : "outline"
                 }
                 onClick={() => onAlignmentButtonClick("flex-start")}
               >
@@ -54,11 +57,7 @@ const ContainerAlignmentSettings = () => {
             <TooltipTrigger asChild>
               <Button
                 size="icon"
-                variant={
-                  selectedItem.container?.contentAlignment === "center"
-                    ? "default"
-                    : "outline"
-                }
+                variant={contentAlignment === "center" ? "default" : "outline"}
                 onClick={() => onAlignmentButtonClick("center")}
               >
                 <AlignHorizontalSpaceAround />
@@ -72,9 +71,7 @@ const ContainerAlignmentSettings = () => {
               <Button
                 size="icon"
                 variant={
-                  selectedItem.container?.contentAlignment === "flex-end"
-                    ? "default"
-                    : "outline"
+                  contentAlignment === "flex-end" ? "default" : "outline"
                 }
                 onClick={() => onAlignmentButtonClick("flex-end")}
               >
@@ -89,4 +86,4 @@ const ContainerAlignmentSettings = () => {
   );
 };
 
-export default ContainerAlignmentSettings;
+export default memo(ContainerAlignmentSettings);

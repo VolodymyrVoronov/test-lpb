@@ -1,5 +1,5 @@
 import { Image, ImageUp, Trash } from "lucide-react";
-import { useRef, useState, type ChangeEvent } from "react";
+import { memo, useRef, useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
 
 import { convertToBase64 } from "@/helpers";
@@ -152,4 +152,4 @@ const ImageUploader = ({
   );
 };
 
-export default ImageUploader;
+export default memo(ImageUploader);

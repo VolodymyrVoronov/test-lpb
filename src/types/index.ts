@@ -417,7 +417,7 @@ export type BackgroundPosition =
   | "top right"
   | "bottom left"
   | "bottom right";
-export type BackgroundSize = "cover" | "contain" | "auto" | string;
+export type BackgroundSize = "cover" | "contain" | "auto" | number;
 
 export interface IBackgroundImage {
   image?: string;

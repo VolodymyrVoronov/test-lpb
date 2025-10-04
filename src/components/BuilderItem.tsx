@@ -63,6 +63,13 @@ const BuilderItem = ({
   const paddingBottom = container?.padding[2] || 0;
   const paddingLeft = container?.padding[3] || 0;
 
+  const bgSize =
+    typeof container?.background?.size === "number"
+      ? `${container?.background?.size}%`
+      : container?.background?.size;
+
+  console.log(bgSize);
+
   return (
     <div
       ref={setNodeRef}
@@ -76,7 +83,7 @@ const BuilderItem = ({
           alignItems: `${container?.contentAlignment}`,
           backgroundImage: `url(${container?.background?.image})`,
           backgroundPosition: container?.background?.position,
-          backgroundSize: "",
+          backgroundSize: bgSize,
           backgroundRepeat: "no-repeat",
           backgroundColor: "",
           marginTop: `${marginTop}px`,

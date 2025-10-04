@@ -1,4 +1,5 @@
 import { Laptop2, Maximize, Smartphone, Tablet } from "lucide-react";
+import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/store/app";
@@ -84,4 +85,4 @@ const DeviceToggle = () => {
   );
 };
 
-export default DeviceToggle;
+export default memo(DeviceToggle);
