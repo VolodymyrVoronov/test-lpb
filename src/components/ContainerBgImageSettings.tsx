@@ -33,7 +33,7 @@ const ContainerBgImageSettings = () => {
   if (!id) return null;
 
   return (
-    <div className="flex flex-col gap-1 p-1">
+    <div className="flex flex-col gap-1 border-b p-1">
       <p className="flex flex-row items-center gap-1 font-semibold">
         Background Image
       </p>

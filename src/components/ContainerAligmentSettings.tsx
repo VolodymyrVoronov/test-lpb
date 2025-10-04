@@ -34,7 +34,7 @@ const ContainerAlignmentSettings = () => {
 
   return (
     <TooltipProvider>
-      <div className="flex flex-col gap-1 p-1">
+      <div className="flex flex-col gap-1 border-b p-1">
         <p className="font-semibold">Alignment</p>
 
         <div className="flex flex-row gap-1">
