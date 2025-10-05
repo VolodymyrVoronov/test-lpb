@@ -8,6 +8,7 @@ import { LOCAL_STORAGE_KEY, STORAGE_HISTORY_LIMIT } from "@/constants";
 import type {
   BackgroundPosition,
   BackgroundSize,
+  BuilderMode,
   ContentAlignment,
   Device,
   IBuilderItem,
@@ -16,12 +17,14 @@ import type {
 } from "@/types";
 
 export interface IAppStore {
+  mode: BuilderMode;
   device: Device;
   items: IBuilderItem[];
   selectedItem: IBuilderItem | null;
 }
 
 export interface IAppActions {
+  setMode: (mode: BuilderMode) => void;
   setDevice: (device: Device) => void;
   setItems: (items: IBuilderItem[]) => void;
   addBuilderItem: (item: IBuilderItem) => void;
@@ -40,9 +43,17 @@ export const useAppStore = create(
     devtools(
       temporal(
         immer<IAppStore & IAppActions>((set, get) => ({
+          mode: "edit",
           device: "desktop",
           items: [],
           selectedItem: null,
+
+          setMode: (mode) =>
+            set(
+              produce((state) => {
+                state.mode = mode;
+              }),
+            ),
 
           setDevice: (device) =>
             set(
@@ -219,6 +230,7 @@ export const useAppStore = create(
             const {
               items,
               selectedItem,
+              setMode,
               setDevice,
               setItems,
               addBuilderItem,
@@ -235,6 +247,7 @@ export const useAppStore = create(
             return {
               items,
               selectedItem,
+              setMode,
               setDevice,
               setItems,
               addBuilderItem,

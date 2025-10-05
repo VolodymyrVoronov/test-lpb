@@ -1,5 +1,5 @@
 import { Monitor, Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -45,49 +45,52 @@ export function useThemeToggle() {
     }
   }, [theme]);
 
-  const themeToggle = (
-    <div className="z-10 flex items-center gap-2">
-      <TooltipProvider>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant={theme === "light" ? "default" : "outline"}
-              size="icon"
-              onClick={() => setTheme("light")}
-            >
-              <Sun className="h-5 w-5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>Light</TooltipContent>
-        </Tooltip>
+  const themeToggle = useMemo(
+    () => (
+      <div className="z-10 flex items-center gap-2">
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant={theme === "light" ? "default" : "outline"}
+                size="icon"
+                onClick={() => setTheme("light")}
+              >
+                <Sun className="h-5 w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Light</TooltipContent>
+          </Tooltip>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant={theme === "dark" ? "default" : "outline"}
-              size="icon"
-              onClick={() => setTheme("dark")}
-            >
-              <Moon className="h-5 w-5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>Dark</TooltipContent>
-        </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant={theme === "dark" ? "default" : "outline"}
+                size="icon"
+                onClick={() => setTheme("dark")}
+              >
+                <Moon className="h-5 w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Dark</TooltipContent>
+          </Tooltip>
 
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant={theme === "system" ? "default" : "outline"}
-              size="icon"
-              onClick={() => setTheme("system")}
-            >
-              <Monitor className="h-5 w-5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>System</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
-    </div>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant={theme === "system" ? "default" : "outline"}
+                size="icon"
+                onClick={() => setTheme("system")}
+              >
+                <Monitor className="h-5 w-5" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>System</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      </div>
+    ),
+    [theme, setTheme],
   );
 
   return themeToggle;

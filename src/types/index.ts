@@ -2,6 +2,8 @@ import type { JSX } from "react";
 
 export type Device = "mobile" | "tablet" | "desktop" | "full";
 
+export type BuilderMode = "edit" | "preview";
+
 export type Mask =
   | "mask-squircle"
   | "mask-heart"

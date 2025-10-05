@@ -1,3 +1,4 @@
+import BuilderModeSwitch from "./BuilderModeSwitch";
 import DeviceToggle from "./DeviceToggle";
 import ThemeToggle from "./ThemeToggle";
 import UndoRedoButtons from "./UndoRedoButtons";
@@ -10,6 +11,7 @@ const MainHeader = () => {
       <div className="flex flex-row gap-10 justify-self-center">
         <UndoRedoButtons />
         <DeviceToggle />
+        <BuilderModeSwitch />
       </div>
 
       <div className="justify-self-end">
