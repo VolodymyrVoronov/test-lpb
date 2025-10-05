@@ -30,6 +30,9 @@ const MainHeader = lazy(() => import("@/components/MainHeader"));
 const ContainerBgImageSettings = lazy(
   () => import("@/components/ContainerBgImageSettings"),
 );
+const ContainerBgColorSettings = lazy(
+  () => import("@/components/ContainerBgColorSettings"),
+);
 
 const Main = () => {
   const [items, id, addBuilderItem, selectItem] = useAppStore(
@@ -100,6 +103,7 @@ const Main = () => {
           <ContainerMarginSettings />
           <ContainerPaddingSettings />
           <ContainerBgImageSettings />
+          <ContainerBgColorSettings />
         </Suspense>
       </RightSide>
 

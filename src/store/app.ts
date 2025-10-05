@@ -35,6 +35,8 @@ export interface IAppActions {
   setBgImage: (id: string, image: string) => void;
   setBgImagePosition: (id: string, position: BackgroundPosition) => void;
   setBgImageSize: (id: string, size: BackgroundSize) => void;
+  setBgColor: (id: string, color: string) => void;
+  setBgColorOpacity: (id: string, opacity: number) => void;
   deleteBgImage: (id: string) => void;
 }
 
@@ -205,6 +207,42 @@ export const useAppStore = create(
               }),
             ),
 
+          setBgColor: (id, color) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.background.color = color;
+                  selectedItem.container.background.color = color;
+                }
+              }),
+            ),
+
+          setBgColorOpacity: (id, opacity) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.background.opacity = opacity;
+                  selectedItem.container.background.opacity = opacity;
+                }
+              }),
+            ),
+
           deleteBgImage: (id) =>
             set(
               produce((state: IAppStore) => {
@@ -241,6 +279,8 @@ export const useAppStore = create(
               setBgImage,
               setBgImagePosition,
               setBgImageSize,
+              setBgColor,
+              setBgColorOpacity,
               deleteBgImage,
             } = state;
 
@@ -258,6 +298,8 @@ export const useAppStore = create(
               setBgImage,
               setBgImagePosition,
               setBgImageSize,
+              setBgColor,
+              setBgColorOpacity,
               deleteBgImage,
             };
           },

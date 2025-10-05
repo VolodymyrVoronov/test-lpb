@@ -68,6 +68,11 @@ const BuilderItem = ({
       ? `${container?.background?.size}%`
       : container?.background?.size;
 
+  const stateBgColor = container?.background?.color;
+  const itemBgColor = stateBgColor
+    ? `rgba(${container?.background?.color}, ${container?.background?.opacity})`
+    : "";
+
   return (
     <div
       ref={setNodeRef}
@@ -83,7 +88,7 @@ const BuilderItem = ({
           backgroundPosition: container?.background?.position,
           backgroundSize: bgSize,
           backgroundRepeat: "no-repeat",
-          backgroundColor: "",
+          backgroundColor: itemBgColor,
           marginTop: `${marginTop}px`,
           marginRight: `${marginRight}px`,
           marginBottom: `${marginBottom}px`,
