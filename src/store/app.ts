@@ -38,7 +38,15 @@ export interface IAppActions {
   setBgColor: (id: string, color: string) => void;
   setBgColorOpacity: (id: string, opacity: number) => void;
   deleteBgImage: (id: string) => void;
+  resetAll: () => void;
 }
+
+const initialState: IAppStore = {
+  mode: "edit",
+  device: "desktop",
+  items: [],
+  selectedItem: null,
+};
 
 export const useAppStore = create(
   persist(
@@ -262,6 +270,8 @@ export const useAppStore = create(
                 }
               }),
             ),
+
+          resetAll: () => set(produce(() => initialState)),
         })),
         {
           partialize: (state) => {
@@ -282,6 +292,7 @@ export const useAppStore = create(
               setBgColor,
               setBgColorOpacity,
               deleteBgImage,
+              resetAll,
             } = state;
 
             return {
@@ -301,6 +312,7 @@ export const useAppStore = create(
               setBgColor,
               setBgColorOpacity,
               deleteBgImage,
+              resetAll,
             };
           },
         },
