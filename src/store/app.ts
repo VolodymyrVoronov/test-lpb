@@ -1,5 +1,5 @@
 import { produce } from "immer";
-import { temporal } from "zundo";
+import { temporal, type TemporalState } from "zundo";
 import { create } from "zustand";
 import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
@@ -391,3 +391,6 @@ export const useAppStore = create(
     },
   ),
 );
+
+export type AppStoreState = Partial<ReturnType<typeof useAppStore.getState>>;
+export type TemporalAppState = TemporalState<AppStoreState>;
