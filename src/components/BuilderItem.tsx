@@ -97,6 +97,8 @@ const BuilderItem = ({
           paddingRight: `${paddingRight}px`,
           paddingBottom: `${paddingBottom}px`,
           paddingLeft: `${paddingLeft}px`,
+          filter: isDragging ? "blur(4px)" : "",
+          transform: isDragging ? "scale(0.99)" : "",
         }}
       >
         {children}
