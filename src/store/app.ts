@@ -5,6 +5,7 @@ import { createJSONStorage, devtools, persist } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
 
 import { LOCAL_STORAGE_KEY, STORAGE_HISTORY_LIMIT } from "@/constants";
+import { getUUID } from "@/helpers";
 import type {
   BackgroundPosition,
   BackgroundSize,
@@ -38,6 +39,10 @@ export interface IAppActions {
   setBgColor: (id: string, color: string) => void;
   setBgColorOpacity: (id: string, opacity: number) => void;
   deleteBgImage: (id: string) => void;
+  deleteItem: (id: string) => void;
+  duplicateItem: (id: string) => void;
+  moveItemUp: (id: string) => void;
+  moveItemDown: (id: string) => void;
   resetAll: () => void;
 }
 
@@ -271,6 +276,56 @@ export const useAppStore = create(
               }),
             ),
 
+          deleteItem: (id) =>
+            set(
+              produce((state: IAppStore) => {
+                state.items = state.items.filter((i) => i.id !== id);
+                state.selectedItem = null;
+              }),
+            ),
+
+          duplicateItem: (id) =>
+            set(
+              produce((state: IAppStore) => {
+                const item = state.items.find((i) => i.id === id);
+
+                if (item) {
+                  state.items.push({
+                    ...item,
+                    id: getUUID(),
+                  });
+                }
+              }),
+            ),
+
+          moveItemUp: (id) =>
+            set(
+              produce((state: IAppStore) => {
+                const index = state.items.findIndex((i) => i.id === id);
+
+                if (index > 0) {
+                  const item = state.items[index - 1];
+
+                  state.items[index - 1] = state.items[index];
+                  state.items[index] = item;
+                }
+              }),
+            ),
+
+          moveItemDown: (id) =>
+            set(
+              produce((state: IAppStore) => {
+                const index = state.items.findIndex((i) => i.id === id);
+
+                if (index >= 0 && index < state.items.length - 1) {
+                  const item = state.items[index + 1];
+
+                  state.items[index + 1] = state.items[index];
+                  state.items[index] = item;
+                }
+              }),
+            ),
+
           resetAll: () => set(produce(() => initialState)),
         })),
         {
@@ -292,6 +347,10 @@ export const useAppStore = create(
               setBgColor,
               setBgColorOpacity,
               deleteBgImage,
+              deleteItem,
+              duplicateItem,
+              moveItemUp,
+              moveItemDown,
               resetAll,
             } = state;
 
@@ -312,6 +371,10 @@ export const useAppStore = create(
               setBgColor,
               setBgColorOpacity,
               deleteBgImage,
+              deleteItem,
+              duplicateItem,
+              moveItemUp,
+              moveItemDown,
               resetAll,
             };
           },

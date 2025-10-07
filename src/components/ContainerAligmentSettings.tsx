@@ -12,7 +12,6 @@ import type { ContentAlignment } from "@/types";
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Button } from "./ui/button";
@@ -33,56 +32,52 @@ const ContainerAlignmentSettings = () => {
   };
 
   return (
-    <TooltipProvider>
-      <div className="hover:bg-accent/10 flex flex-col gap-1 border-b p-1">
-        <p className="font-semibold">Alignment</p>
+    <div className="hover:bg-accent/10 flex flex-col gap-1 border-b p-1">
+      <p className="font-semibold">Alignment</p>
 
-        <div className="flex flex-row gap-1">
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                size="icon"
-                variant={
-                  contentAlignment === "flex-start" ? "default" : "outline"
-                }
-                onClick={() => onAlignmentButtonClick("flex-start")}
-              >
-                <AlignStartVertical />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Left</TooltipContent>
-          </Tooltip>
+      <div className="flex flex-row gap-1">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              size="icon"
+              variant={
+                contentAlignment === "flex-start" ? "default" : "outline"
+              }
+              onClick={() => onAlignmentButtonClick("flex-start")}
+            >
+              <AlignStartVertical />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Left</TooltipContent>
+        </Tooltip>
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                size="icon"
-                variant={contentAlignment === "center" ? "default" : "outline"}
-                onClick={() => onAlignmentButtonClick("center")}
-              >
-                <AlignHorizontalSpaceAround />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Center</TooltipContent>
-          </Tooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              size="icon"
+              variant={contentAlignment === "center" ? "default" : "outline"}
+              onClick={() => onAlignmentButtonClick("center")}
+            >
+              <AlignHorizontalSpaceAround />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Center</TooltipContent>
+        </Tooltip>
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                size="icon"
-                variant={
-                  contentAlignment === "flex-end" ? "default" : "outline"
-                }
-                onClick={() => onAlignmentButtonClick("flex-end")}
-              >
-                <AlignEndVertical />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Right</TooltipContent>
-          </Tooltip>
-        </div>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              size="icon"
+              variant={contentAlignment === "flex-end" ? "default" : "outline"}
+              onClick={() => onAlignmentButtonClick("flex-end")}
+            >
+              <AlignEndVertical />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Right</TooltipContent>
+        </Tooltip>
       </div>
-    </TooltipProvider>
+    </div>
   );
 };
 
