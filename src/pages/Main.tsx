@@ -1,6 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { useEsbuild } from "@/hooks/useEsbuild";
 import { useAppStore } from "@/store/app";
 
 import MainLayout from "@/layouts/MainLayout";
@@ -13,6 +14,7 @@ import Accordion from "@/components/default-daisyui/Accordion";
 import LeftSide from "@/components/LeftSide";
 import RightSide from "@/components/RightSide";
 import Spinner from "@/components/Spinner";
+import { toast } from "sonner";
 
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),
@@ -46,6 +48,24 @@ const Main = () => {
       state.selectItem,
     ]),
   );
+
+  const { ready, error } = useEsbuild();
+
+  useEffect(() => {
+    if (error) {
+      toast.error(error.message, {
+        richColors: true,
+        position: "bottom-center",
+      });
+    }
+
+    if (ready) {
+      toast.success("Compiler ready. You can start building!", {
+        richColors: true,
+        position: "bottom-center",
+      });
+    }
+  }, [ready, error]);
 
   return (
     <MainLayout>
