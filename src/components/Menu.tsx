@@ -1,7 +1,9 @@
 import { MenuIcon, RotateCcw, Save, Settings2 } from "lucide-react";
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
+import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 
+import { useExportLandingPage } from "@/hooks/useExportLandingPage";
 import { useAppStore } from "@/store/app";
 
 import {
@@ -25,9 +27,15 @@ import {
 import { Button } from "./ui/button";
 
 const Menu = () => {
-  const [resetAll, itemCount] = useAppStore(
-    useShallow((state) => [state.resetAll, state.items.length]),
+  const [itemCount, htmlToCompile, resetAll] = useAppStore(
+    useShallow((state) => [
+      state.items.length,
+      state.htmlToCompile,
+      state.resetAll,
+    ]),
   );
+
+  const { exportPage, loading, error: exportError } = useExportLandingPage();
 
   const [open, setOpen] = useState(false);
 
@@ -39,7 +47,18 @@ const Menu = () => {
     resetAll();
   };
 
-  const onExportClick = (): void => {};
+  const onExportClick = async (): Promise<void> => {
+    await exportPage(htmlToCompile);
+  };
+
+  useEffect(() => {
+    if (exportError) {
+      toast.error(exportError.message, {
+        richColors: true,
+        position: "bottom-center",
+      });
+    }
+  }, [exportError]);
 
   const anyItems = itemCount > 0;
 
@@ -80,7 +99,7 @@ const Menu = () => {
 
           <DropdownMenuItem
             onClick={onAlertDialogOpen}
-            disabled={!anyItems}
+            disabled={!anyItems || loading}
             className="flex items-center justify-between gap-2 hover:cursor-pointer"
           >
             <span>Reset all</span>
@@ -89,7 +108,7 @@ const Menu = () => {
 
           <DropdownMenuItem
             onClick={onExportClick}
-            disabled={!anyItems}
+            disabled={!anyItems || loading}
             className="flex items-center justify-between gap-2 hover:cursor-pointer"
           >
             <span>Export</span>

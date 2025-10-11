@@ -3,31 +3,43 @@ import { saveAs } from "file-saver";
 import JSZip from "jszip";
 import { useCallback, useState } from "react";
 
-const DEMO_APP = `
-export default function Demo() {
-  return (
-    <div className="p-10 text-center h-screen w-screen flex flex-col justify-center items-center">
-      <h1 className="text-4xl font-bold text-blue-600">Hello from Builder!</h1>
-      <p className="mt-2 text-gray-600">This page was bundled in-browser 🎉</p>
-      <p className="mt-2 text-gray-600">Click export to generate a static bundle.</p>
-      
-      <div>
-        <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
-          Export
-        </button>
-      </div>
-    </div>
-  );
-}
-`;
+import { htmlToJsxString } from "@/helpers";
+
+// const DEMO_APP = `
+// export default function Demo() {
+//   return (
+//     <div className="p-10 text-center h-screen w-screen flex flex-col justify-center items-center">
+//       <h1 className="text-4xl font-bold text-blue-600">Hello from Builder!</h1>
+//       <p className="mt-2 text-gray-600">This page was bundled in-browser 🎉</p>
+//       <p className="mt-2 text-gray-600">Click export to generate a static bundle.</p>
+
+//       <div>
+//         <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+//           Export
+//         </button>
+//       </div>
+//     </div>
+//   );
+// }
+// `;
 
 export function useExportLandingPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const exportPage = useCallback(async () => {
+  const exportPage = useCallback(async (htmlToCompile: string) => {
     setLoading(true);
     setError(null);
+
+    const jsxSafe = htmlToJsxString(htmlToCompile);
+
+    const codeToCompile = `
+      export default function AppCode() {
+        return (
+          ${jsxSafe}
+        );
+      };
+    `;
 
     try {
       // Step 1: build with esbuild
@@ -41,7 +53,7 @@ export function useExportLandingPage() {
         jsxFragment: "React.Fragment",
         external: ["react", "react-dom"],
         stdin: {
-          contents: DEMO_APP,
+          contents: codeToCompile,
           resolveDir: "/",
           sourcefile: "app.jsx",
           loader: "jsx",

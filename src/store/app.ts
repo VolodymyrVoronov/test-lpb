@@ -22,6 +22,7 @@ export interface IAppStore {
   device: Device;
   items: IBuilderItem[];
   selectedItem: IBuilderItem | null;
+  htmlToCompile: string;
 }
 
 export interface IAppActions {
@@ -44,6 +45,7 @@ export interface IAppActions {
   moveItemUp: (id: string) => void;
   moveItemDown: (id: string) => void;
   resetAll: () => void;
+  setHtmlToCompile: (html: string) => void;
 }
 
 const initialState: IAppStore = {
@@ -51,6 +53,7 @@ const initialState: IAppStore = {
   device: "desktop",
   items: [],
   selectedItem: null,
+  htmlToCompile: "",
 };
 
 export const useAppStore = create(
@@ -62,6 +65,7 @@ export const useAppStore = create(
           device: "desktop",
           items: [],
           selectedItem: null,
+          htmlToCompile: "",
 
           setMode: (mode) =>
             set(
@@ -327,6 +331,8 @@ export const useAppStore = create(
             ),
 
           resetAll: () => set(produce(() => initialState)),
+
+          setHtmlToCompile: (html) => set(() => ({ htmlToCompile: html })),
         })),
         {
           partialize: (state) => {
@@ -352,6 +358,7 @@ export const useAppStore = create(
               moveItemUp,
               moveItemDown,
               resetAll,
+              setHtmlToCompile,
             } = state;
 
             return {
@@ -376,6 +383,7 @@ export const useAppStore = create(
               moveItemUp,
               moveItemDown,
               resetAll,
+              setHtmlToCompile,
             };
           },
         },

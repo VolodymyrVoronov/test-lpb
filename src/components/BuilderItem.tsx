@@ -73,9 +73,14 @@ const BuilderItem = ({
     ? `rgba(${container?.background?.color}, ${container?.background?.opacity})`
     : "";
 
+  const hasBgImage = container?.background?.image
+    ? `url(${container?.background?.image})`
+    : "";
+
   return (
     <div
       ref={setNodeRef}
+      id="builder-item"
       style={{ position: "relative", ...builderItemWrapper }}
     >
       <div
@@ -84,7 +89,7 @@ const BuilderItem = ({
           flexDirection: "column",
           justifyContent: "center",
           alignItems: `${container?.contentAlignment}`,
-          backgroundImage: `url(${container?.background?.image})`,
+          backgroundImage: hasBgImage,
           backgroundPosition: container?.background?.position,
           backgroundSize: bgSize,
           backgroundRepeat: "no-repeat",
@@ -105,6 +110,7 @@ const BuilderItem = ({
       </div>
 
       <div
+        id="builder-item-buttons"
         style={{
           position: "absolute",
           top: 0,

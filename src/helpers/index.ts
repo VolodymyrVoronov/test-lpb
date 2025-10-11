@@ -1,3 +1,7 @@
+import parse, { domToReact, type DOMNode } from "html-react-parser";
+import React from "react";
+import reactElementToJSXString from "react-element-to-jsx-string";
+
 import type { Device } from "@/types";
 
 export const calculateContainerWidth = (device?: Device): string => {
@@ -79,3 +83,90 @@ export const rgbToHex = (rgb?: string): string => {
   // 3. Combine and prefix with '#'
   return "#" + toHex(r) + toHex(g) + toHex(b);
 };
+
+function cssToJsObject(styleStr: string) {
+  const obj: Record<string, string> = {};
+  styleStr
+    .split(";")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .forEach((rule) => {
+      const [prop, ...vals] = rule.split(":");
+      if (!prop) return;
+      const key = prop.trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      const value = vals.join(":").trim();
+      if (value) obj[key] = value;
+    });
+  return obj;
+}
+
+function normalizeAttribs(attribs: Record<string, string> | undefined) {
+  const props: Record<string, unknown> = {};
+  if (!attribs) return props;
+
+  Object.entries(attribs).forEach(([k, v]) => {
+    if (k === "class") props.className = v;
+    else if (k === "for") props.htmlFor = v;
+    else if (k === "style") props.style = cssToJsObject(v);
+    else if (v === "" || v === k) {
+      // boolean attribute (e.g. checked, disabled) — treat as true
+      props[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = true;
+    } else {
+      // keep data-* and aria-* as-is
+      if (/^(data-|aria-)/.test(k)) props[k] = v;
+      else {
+        const camel = k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+        props[camel] = v;
+      }
+    }
+  });
+
+  // small nicety: convert numeric-looking props to numbers? (optional)
+  return props;
+}
+
+export function htmlToJsxString(html: string) {
+  const replaceNode = (node: DOMNode) => {
+    if (node.type === "tag") {
+      const props = normalizeAttribs(node.attribs);
+
+      // special-case boolean attributes that appear with empty string in HTML
+      // e.g. <input checked> or checked=""
+      if (node.attribs) {
+        ["checked", "disabled", "readonly", "selected"].forEach((name) => {
+          if (name in node.attribs && props[name] === undefined)
+            props[name] = true;
+        });
+      }
+
+      const children = domToReact(node.children as DOMNode[], {
+        replace: replaceNode,
+      });
+      return React.createElement(node.name, props, children);
+    }
+    // other node types (text, comment) -> default handling (return undefined => use default)
+    return undefined;
+  };
+
+  // parse -> React element or array of elements
+  let reactTree = parse(html, { replace: replaceNode });
+
+  // if parse returned multiple top-level nodes, wrap in Fragment
+  if (Array.isArray(reactTree)) {
+    reactTree = React.createElement(React.Fragment, null, ...reactTree);
+  }
+
+  // serialize to JSX string
+  const jsxString = reactElementToJSXString(reactTree, {
+    showDefaultProps: false,
+    showFunctions: false,
+    // you can tweak options here (e.g. filter props, sort props)
+  });
+
+  // optionally add top-level fragment wrapper if not already
+  // react-element-to-jsx-string doesn't output <>...</> for fragments; it outputs <React.Fragment>..</React.Fragment>
+  // you can keep it as-is or replace tag to shorthand:
+  return jsxString
+    .replace(/^<React.Fragment>/, "<>")
+    .replace(/<\/React.Fragment>$/, "</>");
+}

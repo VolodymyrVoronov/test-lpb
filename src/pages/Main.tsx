@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 
 import { useEsbuild } from "@/hooks/useEsbuild";
@@ -14,7 +15,6 @@ import Accordion from "@/components/default-daisyui/Accordion";
 import LeftSide from "@/components/LeftSide";
 import RightSide from "@/components/RightSide";
 import Spinner from "@/components/Spinner";
-import { toast } from "sonner";
 
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),

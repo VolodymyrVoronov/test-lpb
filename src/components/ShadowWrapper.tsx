@@ -11,7 +11,9 @@ interface ShadowWrapperProps {
 }
 
 const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
-  const [device] = useAppStore(useShallow((state) => [state.device]));
+  const [device, items, setHtmlToCompile] = useAppStore(
+    useShallow((state) => [state.device, state.items, state.setHtmlToCompile]),
+  );
 
   const hostRef = useRef<HTMLDivElement>(null);
   const shadowRootRef = useRef<ShadowRoot | null>(null);
@@ -40,13 +42,21 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
     }
   }, []);
 
-  // useEffect(() => {
-  //   if (shadowRootRef.current) {
-  //     const builder = shadowRootRef.current.getElementById("builder");
+  useEffect(() => {
+    if (shadowRootRef.current) {
+      const builder = shadowRootRef.current.getElementById("builder");
 
-  //     console.log(builder?.innerHTML);
-  //   }
-  // }, [mountNode]);
+      const elementsToDelete = shadowRootRef.current.querySelectorAll(
+        '[id^="DndLiveRegion-"]',
+      );
+
+      elementsToDelete.forEach((el) => el.remove());
+
+      const html = builder?.innerHTML || "";
+
+      setHtmlToCompile(html);
+    }
+  }, [mountNode, items, setHtmlToCompile]);
 
   return (
     <div
