@@ -27,11 +27,12 @@ import {
 import { Button } from "./ui/button";
 
 const Menu = () => {
-  const [itemCount, htmlToCompile, resetAll] = useAppStore(
+  const [itemCount, htmlToCompile, resetAll, setExporting] = useAppStore(
     useShallow((state) => [
       state.items.length,
       state.htmlToCompile,
       state.resetAll,
+      state.setExporting,
     ]),
   );
 
@@ -48,6 +49,8 @@ const Menu = () => {
   };
 
   const onExportClick = async (): Promise<void> => {
+    setExporting(true);
+
     await exportPage(htmlToCompile);
   };
 

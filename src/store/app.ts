@@ -23,6 +23,7 @@ export interface IAppStore {
   items: IBuilderItem[];
   selectedItem: IBuilderItem | null;
   htmlToCompile: string;
+  exporting: boolean;
 }
 
 export interface IAppActions {
@@ -46,6 +47,7 @@ export interface IAppActions {
   moveItemDown: (id: string) => void;
   resetAll: () => void;
   setHtmlToCompile: (html: string) => void;
+  setExporting: (exporting: boolean) => void;
 }
 
 const initialState: IAppStore = {
@@ -54,6 +56,7 @@ const initialState: IAppStore = {
   items: [],
   selectedItem: null,
   htmlToCompile: "",
+  exporting: false,
 };
 
 export const useAppStore = create(
@@ -66,6 +69,7 @@ export const useAppStore = create(
           items: [],
           selectedItem: null,
           htmlToCompile: "",
+          exporting: false,
 
           setMode: (mode) =>
             set(
@@ -333,6 +337,8 @@ export const useAppStore = create(
           resetAll: () => set(produce(() => initialState)),
 
           setHtmlToCompile: (html) => set(() => ({ htmlToCompile: html })),
+
+          setExporting: (exporting) => set(() => ({ exporting })),
         })),
         {
           partialize: (state) => {
@@ -359,6 +365,7 @@ export const useAppStore = create(
               moveItemDown,
               resetAll,
               setHtmlToCompile,
+              setExporting,
             } = state;
 
             return {
@@ -384,6 +391,7 @@ export const useAppStore = create(
               moveItemDown,
               resetAll,
               setHtmlToCompile,
+              setExporting,
             };
           },
         },

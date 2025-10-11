@@ -11,8 +11,13 @@ interface ShadowWrapperProps {
 }
 
 const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
-  const [device, items, setHtmlToCompile] = useAppStore(
-    useShallow((state) => [state.device, state.items, state.setHtmlToCompile]),
+  const [device, items, exporting, setHtmlToCompile] = useAppStore(
+    useShallow((state) => [
+      state.device,
+      state.items,
+      state.exporting,
+      state.setHtmlToCompile,
+    ]),
   );
 
   const hostRef = useRef<HTMLDivElement>(null);
@@ -44,19 +49,35 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
 
   useEffect(() => {
     if (shadowRootRef.current) {
-      const builder = shadowRootRef.current.getElementById("builder");
+      if (exporting) {
+        const builder = shadowRootRef.current.getElementById("builder");
+        const builderClone = builder?.cloneNode(true) as HTMLElement;
 
-      const elementsToDelete = shadowRootRef.current.querySelectorAll(
-        '[id^="DndLiveRegion-"]',
-      );
+        const builderItems = builderClone.querySelectorAll("#builder-item");
+        const builderItemsButtons = builderClone.querySelectorAll(
+          "#builder-item-buttons",
+        );
 
-      elementsToDelete.forEach((el) => el.remove());
+        const elementsToDelete = builderClone.querySelectorAll(
+          '[id^="DndLiveRegion-"]',
+        );
 
-      const html = builder?.innerHTML || "";
+        elementsToDelete.forEach((el) => el.remove());
+        builderItems.forEach((item) => {
+          item.setAttribute("style", "outline: none;");
+        });
+        builderItemsButtons.forEach((btn) =>
+          btn.setAttribute("style", "display: none;"),
+        );
 
-      setHtmlToCompile(html);
+        const html = builderClone?.innerHTML || "";
+
+        console.log(builderItems, builderItemsButtons);
+
+        setHtmlToCompile(html);
+      }
     }
-  }, [mountNode, items, setHtmlToCompile]);
+  }, [mountNode, items, exporting, setHtmlToCompile]);
 
   return (
     <div

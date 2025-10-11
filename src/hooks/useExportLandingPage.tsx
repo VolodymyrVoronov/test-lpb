@@ -2,8 +2,10 @@ import * as esbuild from "esbuild-wasm";
 import { saveAs } from "file-saver";
 import JSZip from "jszip";
 import { useCallback, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { htmlToJsxString } from "@/helpers";
+import { useAppStore } from "@/store/app";
 
 // const DEMO_APP = `
 // export default function Demo() {
@@ -24,16 +26,21 @@ import { htmlToJsxString } from "@/helpers";
 // `;
 
 export function useExportLandingPage() {
+  const [setExporting] = useAppStore(
+    useShallow((state) => [state.setExporting]),
+  );
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const exportPage = useCallback(async (htmlToCompile: string) => {
-    setLoading(true);
-    setError(null);
+  const exportPage = useCallback(
+    async (htmlToCompile: string) => {
+      setLoading(true);
+      setError(null);
 
-    const jsxSafe = htmlToJsxString(htmlToCompile);
+      const jsxSafe = htmlToJsxString(htmlToCompile);
 
-    const codeToCompile = `
+      const codeToCompile = `
       export default function AppCode() {
         return (
           ${jsxSafe}
@@ -41,29 +48,29 @@ export function useExportLandingPage() {
       };
     `;
 
-    try {
-      // Step 1: build with esbuild
-      const result = await esbuild.build({
-        bundle: true,
-        write: false,
-        format: "iife",
-        globalName: "AppBundle",
-        jsx: "transform",
-        jsxFactory: "React.createElement",
-        jsxFragment: "React.Fragment",
-        external: ["react", "react-dom"],
-        stdin: {
-          contents: codeToCompile,
-          resolveDir: "/",
-          sourcefile: "app.jsx",
-          loader: "jsx",
-        },
-      });
+      try {
+        // Step 1: build with esbuild
+        const result = await esbuild.build({
+          bundle: true,
+          write: false,
+          format: "iife",
+          globalName: "AppBundle",
+          jsx: "transform",
+          jsxFactory: "React.createElement",
+          jsxFragment: "React.Fragment",
+          external: ["react", "react-dom"],
+          stdin: {
+            contents: codeToCompile,
+            resolveDir: "/",
+            sourcefile: "app.jsx",
+            loader: "jsx",
+          },
+        });
 
-      const js = result.outputFiles[0].text;
+        const js = result.outputFiles[0].text;
 
-      // Step 2: generate HTML with React + Tailwind + DaisyUI
-      const html = `
+        // Step 2: generate HTML with React + Tailwind + DaisyUI
+        const html = `
         <!DOCTYPE html>
         <html>
           <head>
@@ -97,17 +104,20 @@ export function useExportLandingPage() {
         </html>
       `;
 
-      // Step 3: zip & download
-      const zip = new JSZip();
-      zip.file("index.html", html);
-      const blob = await zip.generateAsync({ type: "blob" });
-      saveAs(blob, "landing-page.zip");
-    } catch (err) {
-      setError(err as Error);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+        // Step 3: zip & download
+        const zip = new JSZip();
+        zip.file("index.html", html);
+        const blob = await zip.generateAsync({ type: "blob" });
+        saveAs(blob, "landing-page.zip");
+      } catch (err) {
+        setError(err as Error);
+      } finally {
+        setLoading(false);
+        setExporting(false);
+      }
+    },
+    [setExporting],
+  );
 
   return { exportPage, loading, error };
 }
