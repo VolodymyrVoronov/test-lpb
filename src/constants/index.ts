@@ -28,4 +28,5 @@ export const DEFAULT_CONTAINER: IBuilderItemContainer = {
     position: "center",
     size: "auto",
   } as IBuilderItemContainer["background"],
+  maxWidth: 1200,
 };

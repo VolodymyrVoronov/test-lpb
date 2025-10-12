@@ -45,6 +45,8 @@ const BuilderItem = ({
     outline: isSelected ? `1px dashed ${primaryColor}` : "",
     transform: CSS.Transform.toString(transform),
     transition,
+    display: "flex",
+    justifyContent: "center",
   };
 
   const builderItemButton = {
@@ -89,11 +91,8 @@ const BuilderItem = ({
           flexDirection: "column",
           justifyContent: "center",
           alignItems: `${container?.contentAlignment}`,
-          backgroundImage: hasBgImage,
-          backgroundPosition: container?.background?.position,
-          backgroundSize: bgSize,
-          backgroundRepeat: "no-repeat",
-          backgroundColor: itemBgColor,
+          width: "100%",
+          maxWidth: container?.maxWidth ? `${container.maxWidth}px` : "100%",
           marginTop: `${marginTop}px`,
           marginRight: `${marginRight}px`,
           marginBottom: `${marginBottom}px`,
@@ -102,6 +101,11 @@ const BuilderItem = ({
           paddingRight: `${paddingRight}px`,
           paddingBottom: `${paddingBottom}px`,
           paddingLeft: `${paddingLeft}px`,
+          backgroundImage: hasBgImage,
+          backgroundPosition: container?.background?.position,
+          backgroundSize: bgSize,
+          backgroundRepeat: "no-repeat",
+          backgroundColor: itemBgColor,
           filter: isDragging ? "blur(4px)" : "",
           transform: isDragging ? "scale(0.99)" : "",
         }}

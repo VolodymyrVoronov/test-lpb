@@ -204,3 +204,7 @@ html.dark {
     background-color: var(--background);
   }
 }
+
+body {
+  overflow: hidden;
+}

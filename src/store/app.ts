@@ -35,6 +35,7 @@ export interface IAppActions {
   setContainerAlignment: (id: string, alignment: ContentAlignment) => void;
   setContainerMargin: (id: string, margin: Margin) => void;
   setContainerPadding: (id: string, padding: Padding) => void;
+  setContainerMaxWidth: (id: string, maxWidth: number) => void;
   setBgImage: (id: string, image: string) => void;
   setBgImagePosition: (id: string, position: BackgroundPosition) => void;
   setBgImageSize: (id: string, size: BackgroundSize) => void;
@@ -170,6 +171,24 @@ export const useAppStore = create(
                 ) {
                   item.container.padding = padding;
                   selectedItem.container.padding = padding;
+                }
+              }),
+            ),
+
+          setContainerMaxWidth: (id, maxWidth) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items, selectedItem } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (
+                  item &&
+                  item.container &&
+                  selectedItem &&
+                  selectedItem.container
+                ) {
+                  item.container.maxWidth = maxWidth;
+                  selectedItem.container.maxWidth = maxWidth;
                 }
               }),
             ),
@@ -353,6 +372,7 @@ export const useAppStore = create(
               setContainerAlignment,
               setContainerMargin,
               setContainerPadding,
+              setContainerMaxWidth,
               setBgImage,
               setBgImagePosition,
               setBgImageSize,
@@ -379,6 +399,7 @@ export const useAppStore = create(
               setContainerAlignment,
               setContainerMargin,
               setContainerPadding,
+              setContainerMaxWidth,
               setBgImage,
               setBgImagePosition,
               setBgImageSize,

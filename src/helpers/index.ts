@@ -86,17 +86,17 @@ export const rgbToHex = (rgb?: string): string => {
 
 function cssToJsObject(styleStr: string) {
   const obj: Record<string, string> = {};
-  styleStr
-    .split(";")
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .forEach((rule) => {
-      const [prop, ...vals] = rule.split(":");
-      if (!prop) return;
-      const key = prop.trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      const value = vals.join(":").trim();
-      if (value) obj[key] = value;
-    });
+  // Split only on semicolons that are NOT inside parentheses
+  const rules = styleStr.match(/(?:[^;(]|\([^)]*\))+/g) || [];
+
+  rules.forEach((rule) => {
+    const [prop, ...vals] = rule.split(":");
+    if (!prop) return;
+    const key = prop.trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+    const value = vals.join(":").trim();
+    if (value) obj[key] = value;
+  });
+
   return obj;
 }
 

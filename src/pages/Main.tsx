@@ -28,6 +28,9 @@ const ContainerMarginSettings = lazy(
 const ContainerPaddingSettings = lazy(
   () => import("@/components/ContainerPaddingSettings"),
 );
+const ContainerWidthSettings = lazy(
+  () => import("@/components/ContainerWidthSettings"),
+);
 const MainHeader = lazy(() => import("@/components/MainHeader"));
 const ContainerBgImageSettings = lazy(
   () => import("@/components/ContainerBgImageSettings"),
@@ -123,6 +126,7 @@ const Main = () => {
           }
         >
           <ContainerItemSetting />
+          <ContainerWidthSettings />
           <ContainerAlignmentSettings />
           <ContainerMarginSettings />
           <ContainerPaddingSettings />

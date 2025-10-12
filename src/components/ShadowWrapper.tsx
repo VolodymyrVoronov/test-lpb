@@ -64,15 +64,13 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
 
         elementsToDelete.forEach((el) => el.remove());
         builderItems.forEach((item) => {
-          item.setAttribute("style", "outline: none;");
+          (item as HTMLElement).style.removeProperty("outline");
         });
         builderItemsButtons.forEach((btn) =>
           btn.setAttribute("style", "display: none;"),
         );
 
         const html = builderClone?.innerHTML || "";
-
-        console.log(builderItems, builderItemsButtons);
 
         setHtmlToCompile(html);
       }

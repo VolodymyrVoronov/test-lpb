@@ -435,4 +435,5 @@ export interface IBuilderItemContainer {
   margin: Margin;
   padding: Padding;
   background: Background;
+  maxWidth?: number;
 }
