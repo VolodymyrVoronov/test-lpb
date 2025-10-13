@@ -107,7 +107,6 @@ const BuilderItem = ({
           backgroundRepeat: "no-repeat",
           backgroundColor: itemBgColor,
           filter: isDragging ? "blur(4px)" : "",
-          transform: isDragging ? "scale(0.99)" : "",
         }}
       >
         {children}

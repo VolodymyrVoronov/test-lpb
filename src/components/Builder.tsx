@@ -1,6 +1,7 @@
 import {
   closestCenter,
   DndContext,
+  DragOverlay,
   PointerSensor,
   useSensor,
   useSensors,
@@ -34,6 +35,11 @@ const Builder = ({ children }: IBuilderProps) => {
       modifiers={[restrictToVerticalAxis]}
       autoScroll={{
         enabled: true,
+        threshold: {
+          x: 80,
+          y: 60,
+        },
+        acceleration: 15,
       }}
       onDragEnd={(event) => {
         const { active, over } = event;
@@ -51,6 +57,7 @@ const Builder = ({ children }: IBuilderProps) => {
         items={items.map((i) => i.id)}
         strategy={verticalListSortingStrategy}
       >
+        <DragOverlay dropAnimation={null} adjustScale />
         {children}
       </SortableContext>
     </DndContext>
