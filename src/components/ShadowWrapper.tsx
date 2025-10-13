@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import useDeepCompareEffect from "use-deep-compare-effect";
 import { useShallow } from "zustand/react/shallow";
 
 import { calculateContainerWidth } from "@/helpers";
@@ -11,13 +12,8 @@ interface ShadowWrapperProps {
 }
 
 const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
-  const [device, items, exporting, setHtmlToCompile] = useAppStore(
-    useShallow((state) => [
-      state.device,
-      state.items,
-      state.exporting,
-      state.setHtmlToCompile,
-    ]),
+  const [device, items, setHtmlToCompile] = useAppStore(
+    useShallow((state) => [state.device, state.items, state.setHtmlToCompile]),
   );
 
   const hostRef = useRef<HTMLDivElement>(null);
@@ -47,35 +43,33 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
     }
   }, []);
 
-  useEffect(() => {
+  useDeepCompareEffect(() => {
     if (shadowRootRef.current) {
-      if (exporting) {
-        const builder = shadowRootRef.current.getElementById("builder");
-        const builderClone = builder?.cloneNode(true) as HTMLElement;
+      const builder = shadowRootRef.current.getElementById("builder");
+      const builderClone = builder?.cloneNode(true) as HTMLElement;
 
-        const builderItems = builderClone.querySelectorAll("#builder-item");
-        const builderItemsButtons = builderClone.querySelectorAll(
-          "#builder-item-buttons",
-        );
+      const builderItems = builderClone.querySelectorAll("#builder-item");
+      const builderItemsButtons = builderClone.querySelectorAll(
+        "#builder-item-buttons",
+      );
 
-        const elementsToDelete = builderClone.querySelectorAll(
-          '[id^="DndLiveRegion-"]',
-        );
+      const elementsToDelete = builderClone.querySelectorAll(
+        '[id^="DndLiveRegion-"]',
+      );
 
-        elementsToDelete.forEach((el) => el.remove());
-        builderItems.forEach((item) => {
-          (item as HTMLElement).style.removeProperty("outline");
-        });
-        builderItemsButtons.forEach((btn) =>
-          btn.setAttribute("style", "display: none;"),
-        );
+      elementsToDelete.forEach((el) => el.remove());
+      builderItems.forEach((item) => {
+        (item as HTMLElement).style.removeProperty("outline");
+      });
+      builderItemsButtons.forEach((btn) =>
+        btn.setAttribute("style", "display: none;"),
+      );
 
-        const html = builderClone?.innerHTML || "";
+      const html = builderClone?.innerHTML || "";
 
-        setHtmlToCompile(html);
-      }
+      setHtmlToCompile(html);
     }
-  }, [mountNode, items, exporting, setHtmlToCompile]);
+  }, [mountNode, items, setHtmlToCompile]);
 
   return (
     <div
