@@ -12,8 +12,13 @@ interface ShadowWrapperProps {
 }
 
 const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
-  const [device, items, setHtmlToCompile] = useAppStore(
-    useShallow((state) => [state.device, state.items, state.setHtmlToCompile]),
+  const [device, items, pageSettings, setHtmlToCompile] = useAppStore(
+    useShallow((state) => [
+      state.device,
+      state.items,
+      state.pageSettings,
+      state.setHtmlToCompile,
+    ]),
   );
 
   const hostRef = useRef<HTMLDivElement>(null);
@@ -69,7 +74,7 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
 
       setHtmlToCompile(html);
     }
-  }, [mountNode, items, setHtmlToCompile]);
+  }, [mountNode, items, pageSettings, setHtmlToCompile]);
 
   return (
     <div
