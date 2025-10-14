@@ -46,7 +46,6 @@ const ContainerWidthSettings = () => {
             ref={maxWithRef}
             type="number"
             defaultValue={maxWidth}
-            className="border-input placeholder:text-muted-foreground focus:border-primary focus:ring-primary w-full rounded border bg-transparent px-2 py-1 text-sm shadow-sm focus:ring-1 disabled:cursor-not-allowed disabled:opacity-50"
             min={0}
           />
         </label>
@@ -54,6 +53,7 @@ const ContainerWidthSettings = () => {
         <Button variant="outline" size="icon" onClick={onWithApplyButtonClick}>
           <Check />
         </Button>
+
         <Button
           variant="destructive"
           size="icon"
