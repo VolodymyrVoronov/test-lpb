@@ -38,9 +38,10 @@ const ContainerBgImageSettings = lazy(
 const ContainerBgColorSettings = lazy(
   () => import("@/components/ContainerBgColorSettings"),
 );
-const ContainerItemSetting = lazy(
-  () => import("@/components/ContainerItemSetting"),
+const ContainerItemSettings = lazy(
+  () => import("@/components/ContainerItemSettings"),
 );
+const PageSettings = lazy(() => import("@/components/PageSettings"));
 
 const Main = () => {
   const [items, id, addBuilderItem, selectItem] = useAppStore(
@@ -125,7 +126,8 @@ const Main = () => {
             />
           }
         >
-          <ContainerItemSetting />
+          <PageSettings />
+          <ContainerItemSettings />
           <ContainerWidthSettings />
           <ContainerAlignmentSettings />
           <ContainerMarginSettings />

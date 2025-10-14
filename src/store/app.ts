@@ -13,6 +13,7 @@ import type {
   ContentAlignment,
   Device,
   IBuilderItem,
+  IPageSettings,
   Margin,
   Padding,
 } from "@/types";
@@ -24,6 +25,7 @@ export interface IAppStore {
   selectedItem: IBuilderItem | null;
   htmlToCompile: string;
   exporting: boolean;
+  pageSettings: IPageSettings;
 }
 
 export interface IAppActions {
@@ -49,6 +51,9 @@ export interface IAppActions {
   resetAll: () => void;
   setHtmlToCompile: (html: string) => void;
   setExporting: (exporting: boolean) => void;
+  setPageSpaceBetweenItems: (space: number) => void;
+  setPageBackgroundColor: (color: string) => void;
+  setPageBackgroundOpacity: (opacity: number) => void;
 }
 
 const initialState: IAppStore = {
@@ -58,6 +63,10 @@ const initialState: IAppStore = {
   selectedItem: null,
   htmlToCompile: "",
   exporting: false,
+  pageSettings: {
+    spaceBetweenItems: 0,
+    background: { color: "#ffffff", opacity: 1 },
+  },
 };
 
 export const useAppStore = create(
@@ -71,6 +80,10 @@ export const useAppStore = create(
           selectedItem: null,
           htmlToCompile: "",
           exporting: false,
+          pageSettings: {
+            spaceBetweenItems: 0,
+            background: { color: "#ffffff", opacity: 1 },
+          },
 
           setMode: (mode) =>
             set(
@@ -358,12 +371,34 @@ export const useAppStore = create(
           setHtmlToCompile: (html) => set(() => ({ htmlToCompile: html })),
 
           setExporting: (exporting) => set(() => ({ exporting })),
+
+          setPageSpaceBetweenItems: (space) =>
+            set(
+              produce((state: IAppStore) => {
+                state.pageSettings.spaceBetweenItems = space;
+              }),
+            ),
+
+          setPageBackgroundColor: (color) =>
+            set(
+              produce((state: IAppStore) => {
+                state.pageSettings.background.color = color;
+              }),
+            ),
+
+          setPageBackgroundOpacity: (opacity) =>
+            set(
+              produce((state: IAppStore) => {
+                state.pageSettings.background.opacity = opacity;
+              }),
+            ),
         })),
         {
           partialize: (state) => {
             const {
               items,
               selectedItem,
+              pageSettings,
               setMode,
               setDevice,
               setItems,
@@ -386,11 +421,15 @@ export const useAppStore = create(
               resetAll,
               setHtmlToCompile,
               setExporting,
+              setPageSpaceBetweenItems,
+              setPageBackgroundColor,
+              setPageBackgroundOpacity,
             } = state;
 
             return {
               items,
               selectedItem,
+              pageSettings,
               setMode,
               setDevice,
               setItems,
@@ -413,6 +452,9 @@ export const useAppStore = create(
               resetAll,
               setHtmlToCompile,
               setExporting,
+              setPageSpaceBetweenItems,
+              setPageBackgroundColor,
+              setPageBackgroundOpacity,
             };
           },
         },

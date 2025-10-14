@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Button } from "./ui/button";
 
-const ContainerItemSetting = () => {
+const ContainerItemSettings = () => {
   const [id, items, duplicateItem, moveItemUp, moveItemDown, deleteItem] =
     useAppStore(
       useShallow((state) => [
@@ -132,4 +132,4 @@ const ContainerItemSetting = () => {
   );
 };
 
-export default memo(ContainerItemSetting);
+export default memo(ContainerItemSettings);

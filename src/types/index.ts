@@ -437,3 +437,8 @@ export interface IBuilderItemContainer {
   background: Background;
   maxWidth?: number;
 }
+
+export interface IPageSettings {
+  spaceBetweenItems: number;
+  background: IBackgroundColor;
+}
