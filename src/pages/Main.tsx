@@ -42,6 +42,7 @@ const ContainerItemSettings = lazy(
   () => import("@/components/ContainerItemSettings"),
 );
 const PageSettings = lazy(() => import("@/components/PageSettings"));
+const EditingDrawer = lazy(() => import("@/components/EditingDrawer"));
 
 const Main = () => {
   const [items, id, mode, addBuilderItem, selectItem] = useAppStore(
@@ -73,74 +74,87 @@ const Main = () => {
   }, [ready, error]);
 
   return (
-    <MainLayout>
+    <>
+      <MainLayout>
+        <Suspense
+          fallback={
+            <Spinner
+              wrapperClassName="h-full flex items-center justify-center min-h-[44px]"
+              loaderClassName="size-5 text-primary"
+            />
+          }
+        >
+          <MainHeader />
+        </Suspense>
+
+        <LeftSide>
+          <Suspense
+            fallback={
+              <Spinner
+                wrapperClassName="h-full flex items-center justify-center mt-5"
+                loaderClassName="size-5 text-primary"
+              />
+            }
+          >
+            <AccordionBuilderItems addBuilderItem={addBuilderItem} />
+          </Suspense>
+        </LeftSide>
+
+        <BuilderWrapper>
+          <Builder>
+            <BuilderItems>
+              {items.map((item) => (
+                <BuilderItem
+                  key={item.id}
+                  id={item.id}
+                  mode={mode}
+                  container={item.container}
+                  isSelected={item.id === id}
+                  onClick={() => selectItem(item.id)}
+                >
+                  {item.type === "collapse" && (
+                    <Accordion key={item.id} {...item} />
+                  )}
+                </BuilderItem>
+              ))}
+            </BuilderItems>
+          </Builder>
+        </BuilderWrapper>
+
+        <RightSide>
+          <Suspense
+            fallback={
+              <Spinner
+                wrapperClassName="h-full flex items-center justify-center mt-5"
+                loaderClassName="size-5 text-primary"
+              />
+            }
+          >
+            <PageSettings />
+            <ContainerItemSettings />
+            <ContainerWidthSettings />
+            <ContainerAlignmentSettings />
+            <ContainerMarginSettings />
+            <ContainerPaddingSettings />
+            <ContainerBgImageSettings />
+            <ContainerBgColorSettings />
+          </Suspense>
+        </RightSide>
+
+        <div className="bg-pink-400">Footer</div>
+      </MainLayout>
+
       <Suspense
         fallback={
           <Spinner
-            wrapperClassName="h-full flex items-center justify-center min-h-[44px]"
+            wrapperClassName="h-full flex items-center justify-center mt-5"
             loaderClassName="size-5 text-primary"
           />
         }
       >
-        <MainHeader />
+        <EditingDrawer />
       </Suspense>
-
-      <LeftSide>
-        <Suspense
-          fallback={
-            <Spinner
-              wrapperClassName="h-full flex items-center justify-center mt-5"
-              loaderClassName="size-5 text-primary"
-            />
-          }
-        >
-          <AccordionBuilderItems addBuilderItem={addBuilderItem} />
-        </Suspense>
-      </LeftSide>
-
-      <BuilderWrapper>
-        <Builder>
-          <BuilderItems>
-            {items.map((item) => (
-              <BuilderItem
-                key={item.id}
-                id={item.id}
-                mode={mode}
-                container={item.container}
-                isSelected={item.id === id}
-                onClick={() => selectItem(item.id)}
-              >
-                {item.type === "collapse" && (
-                  <Accordion key={item.id} {...item} />
-                )}
-              </BuilderItem>
-            ))}
-          </BuilderItems>
-        </Builder>
-      </BuilderWrapper>
-
-      <RightSide>
-        <Suspense
-          fallback={
-            <Spinner
-              wrapperClassName="h-full flex items-center justify-center mt-5"
-              loaderClassName="size-5 text-primary"
-            />
-          }
-        >
-          <PageSettings />
-          <ContainerItemSettings />
-          <ContainerWidthSettings />
-          <ContainerAlignmentSettings />
-          <ContainerMarginSettings />
-          <ContainerPaddingSettings />
-          <ContainerBgImageSettings />
-          <ContainerBgColorSettings />
-        </Suspense>
-      </RightSide>
-
-      <div className="bg-pink-400">Footer</div>
-    </MainLayout>
+    </>
   );
 };
 

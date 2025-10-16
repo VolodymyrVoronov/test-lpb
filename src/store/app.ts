@@ -22,6 +22,8 @@ export interface IAppStore {
   mode: BuilderMode;
   device: Device;
   items: IBuilderItem[];
+  itemToEdit: IBuilderItem | null;
+  openEditingDrawer: boolean;
   selectedItem: IBuilderItem | null;
   htmlToCompile: string;
   exporting: boolean;
@@ -32,6 +34,7 @@ export interface IAppActions {
   setMode: (mode: BuilderMode) => void;
   setDevice: (device: Device) => void;
   setItems: (items: IBuilderItem[]) => void;
+  setItemToEdit: (id: string) => void;
   addBuilderItem: (item: IBuilderItem) => void;
   selectItem: (id: string) => void;
   setContainerAlignment: (id: string, alignment: ContentAlignment) => void;
@@ -54,13 +57,16 @@ export interface IAppActions {
   setPageSpaceBetweenItems: (space: number) => void;
   setPageBackgroundColor: (color: string) => void;
   setPageBackgroundOpacity: (opacity: number) => void;
+  closeEditingDrawer: () => void;
 }
 
 const initialState: IAppStore = {
   mode: "edit",
   device: "desktop",
   items: [],
+  itemToEdit: null,
   selectedItem: null,
+  openEditingDrawer: false,
   htmlToCompile: "",
   exporting: false,
   pageSettings: {
@@ -77,7 +83,9 @@ export const useAppStore = create(
           mode: "edit",
           device: "desktop",
           items: [],
+          itemToEdit: null,
           selectedItem: null,
+          openEditingDrawer: false,
           htmlToCompile: "",
           exporting: false,
           pageSettings: {
@@ -105,6 +113,35 @@ export const useAppStore = create(
                 state.items = items;
               }),
             ),
+
+          setItemToEdit: (id) => {
+            const { items } = get();
+            const itemToEdit = items.find((i) => i.id === id);
+
+            set(
+              produce((state) => {
+                state.openEditingDrawer = true;
+              }),
+            );
+
+            if (itemToEdit && itemToEdit.type === "collapse") {
+              const { id, type, content, view, entity } = itemToEdit;
+
+              const newItemToEdit: IBuilderItem = {
+                id,
+                type,
+                content,
+                view,
+                entity,
+              };
+
+              set(
+                produce((state) => {
+                  state.itemToEdit = newItemToEdit;
+                }),
+              );
+            }
+          },
 
           addBuilderItem: (item) =>
             set(
@@ -392,16 +429,26 @@ export const useAppStore = create(
                 state.pageSettings.background.opacity = opacity;
               }),
             ),
+
+          closeEditingDrawer: () =>
+            set(
+              produce((state) => {
+                state.itemToEdit = null;
+                state.openEditingDrawer = false;
+              }),
+            ),
         })),
         {
           partialize: (state) => {
             const {
               items,
+              itemToEdit,
               selectedItem,
               pageSettings,
               setMode,
               setDevice,
               setItems,
+              setItemToEdit,
               addBuilderItem,
               selectItem,
               setContainerAlignment,
@@ -424,15 +471,18 @@ export const useAppStore = create(
               setPageSpaceBetweenItems,
               setPageBackgroundColor,
               setPageBackgroundOpacity,
+              closeEditingDrawer,
             } = state;
 
             return {
               items,
+              itemToEdit,
               selectedItem,
               pageSettings,
               setMode,
               setDevice,
               setItems,
+              setItemToEdit,
               addBuilderItem,
               selectItem,
               setContainerAlignment,
@@ -455,6 +505,7 @@ export const useAppStore = create(
               setPageSpaceBetweenItems,
               setPageBackgroundColor,
               setPageBackgroundOpacity,
+              closeEditingDrawer,
             };
           },
         },

@@ -1,4 +1,4 @@
-import { Copy, MoveDown, MoveUp, Trash2 } from "lucide-react";
+import { Copy, MoveDown, MoveUp, SquarePen, Trash2 } from "lucide-react";
 import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -24,17 +24,25 @@ import {
 import { Button } from "./ui/button";
 
 const ContainerItemSettings = () => {
-  const [id, items, duplicateItem, moveItemUp, moveItemDown, deleteItem] =
-    useAppStore(
-      useShallow((state) => [
-        state.selectedItem?.id,
-        state.items,
-        state.duplicateItem,
-        state.moveItemUp,
-        state.moveItemDown,
-        state.deleteItem,
-      ]),
-    );
+  const [
+    id,
+    items,
+    duplicateItem,
+    moveItemUp,
+    moveItemDown,
+    deleteItem,
+    setItemToEdit,
+  ] = useAppStore(
+    useShallow((state) => [
+      state.selectedItem?.id,
+      state.items,
+      state.duplicateItem,
+      state.moveItemUp,
+      state.moveItemDown,
+      state.deleteItem,
+      state.setItemToEdit,
+    ]),
+  );
 
   if (!id) return null;
 
@@ -42,6 +50,9 @@ const ContainerItemSettings = () => {
   const onMoveDownButtonClick = (): void => moveItemDown(id);
   const onDeleteItemButtonClick = (): void => deleteItem(id);
   const onDuplicateItemButtonClick = (): void => duplicateItem(id);
+  const onEditContentButtonClick = (): void => {
+    setItemToEdit(id);
+  };
 
   const isButtonUpDisabled = items.findIndex((item) => item.id === id) === 0;
   const isButtonDownDisabled =
@@ -91,6 +102,19 @@ const ContainerItemSettings = () => {
             </Button>
           </TooltipTrigger>
           <TooltipContent>Duplicate selected item</TooltipContent>
+        </Tooltip>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              size="icon"
+              variant="edit"
+              onClick={onEditContentButtonClick}
+            >
+              <SquarePen />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Edit content</TooltipContent>
         </Tooltip>
 
         <TooltipProvider>

@@ -373,7 +373,6 @@ export type IBuilderItem =
   | IBuilderItemCard
   | IBuilderItemCarousel
   | IBuilderItemChat
-  | IBuilderItemCollapse
   | IBuilderItemDiff
   | IBuilderItemHoverGallery
   | IBuilderItemKbd
