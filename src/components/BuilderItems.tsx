@@ -12,12 +12,17 @@ const BuilderItems = ({ children }: IBuilderItemsProps) => {
     useShallow((state) => [state.pageSettings]),
   );
 
+  const hasBgColor = pageSettings?.background?.color;
+  const bgColor = hasBgColor
+    ? `rgba(${pageSettings.background.color}, ${pageSettings.background.opacity})`
+    : "";
+
   return (
     <div
       className="flex flex-col"
       style={{
         gap: `${pageSettings.spaceBetweenItems}px`,
-        backgroundColor: `rgba(${pageSettings.background.color}, ${pageSettings.background.opacity})`,
+        backgroundColor: bgColor,
       }}
     >
       {children}

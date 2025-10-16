@@ -55,9 +55,11 @@ const PageBgColorSettings = () => {
   };
 
   const onResetColorButtonClick = (): void => {
-    setPageBackgroundColor("#ffffff");
+    const rgb = hexToRgbObject("#ffffff");
+
+    setPageBackgroundColor(rgb);
     setOpenColorPopover(false);
-    colorRef.current!.value = "";
+    colorRef.current!.value = "#ffffff";
   };
 
   const onResetOpacityButtonClick = (): void => {

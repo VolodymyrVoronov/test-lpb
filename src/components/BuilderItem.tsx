@@ -7,12 +7,13 @@ import {
 } from "lucide-react";
 import { type ReactNode } from "react";
 
-import type { IBuilderItem } from "@/types";
+import type { BuilderMode, IBuilderItem } from "@/types";
 
 interface IBuilderItemProps {
   id: string;
   container?: IBuilderItem["container"];
   isSelected?: boolean;
+  mode?: BuilderMode;
 
   onClick?: () => void;
 
@@ -26,6 +27,7 @@ const BuilderItem = ({
   id,
   container,
   isSelected,
+  mode,
 
   onClick,
 
@@ -41,8 +43,10 @@ const BuilderItem = ({
     isDragging,
   } = useSortable({ id });
 
+  const isEditing = mode === "edit";
+
   const builderItemWrapper = {
-    outline: isSelected ? `1px dashed ${primaryColor}` : "",
+    border: isSelected && isEditing ? `1px dashed ${primaryColor}` : "",
     transform: CSS.Transform.toString(transform),
     transition,
     display: "flex",
@@ -122,20 +126,22 @@ const BuilderItem = ({
           gap: 4,
         }}
       >
-        <button
-          style={{
-            cursor: "pointer",
-            ...builderItemButton,
-            background: isSelected ? primaryColor : primaryColorDim,
-          }}
-          onClick={onClick}
-        >
-          {isSelected ? (
-            <SquareMousePointer size={14} />
-          ) : (
-            <SquareDashedMousePointer size={14} />
-          )}
-        </button>
+        {isEditing && (
+          <button
+            style={{
+              cursor: "pointer",
+              ...builderItemButton,
+              background: isSelected ? primaryColor : primaryColorDim,
+            }}
+            onClick={onClick}
+          >
+            {isSelected ? (
+              <SquareMousePointer size={14} />
+            ) : (
+              <SquareDashedMousePointer size={14} />
+            )}
+          </button>
+        )}
 
         <button
           ref={setActivatorNodeRef}

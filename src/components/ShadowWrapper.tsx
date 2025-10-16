@@ -64,7 +64,7 @@ const ShadowWrapper = ({ children }: ShadowWrapperProps) => {
 
       elementsToDelete.forEach((el) => el.remove());
       builderItems.forEach((item) => {
-        (item as HTMLElement).style.removeProperty("outline");
+        (item as HTMLElement).style.removeProperty("border");
       });
       builderItemsButtons.forEach((btn) =>
         btn.setAttribute("style", "display: none;"),

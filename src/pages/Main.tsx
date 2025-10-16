@@ -44,10 +44,11 @@ const ContainerItemSettings = lazy(
 const PageSettings = lazy(() => import("@/components/PageSettings"));
 
 const Main = () => {
-  const [items, id, addBuilderItem, selectItem] = useAppStore(
+  const [items, id, mode, addBuilderItem, selectItem] = useAppStore(
     useShallow((state) => [
       state.items,
       state.selectedItem?.id,
+      state.mode,
       state.addBuilderItem,
       state.selectItem,
     ]),
@@ -104,6 +105,7 @@ const Main = () => {
               <BuilderItem
                 key={item.id}
                 id={item.id}
+                mode={mode}
                 container={item.container}
                 isSelected={item.id === id}
                 onClick={() => selectItem(item.id)}
