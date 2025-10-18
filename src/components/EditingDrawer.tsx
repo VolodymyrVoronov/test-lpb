@@ -7,39 +7,24 @@ import {
   Drawer,
   DrawerContent,
   DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { Button } from "./ui/button";
 
 const EditingDrawer = () => {
-  const [itemToEdit, openEditingDrawer, closeEditingDrawer] = useAppStore(
-    useShallow((state) => [
-      state.itemToEdit,
-      state.openEditingDrawer,
-      state.closeEditingDrawer,
-    ]),
+  const [itemToEdit, openEditingDrawer] = useAppStore(
+    useShallow((state) => [state.itemToEdit, state.openEditingDrawer]),
   );
 
-  const onCloseDrawerButtonClick = (): void => closeEditingDrawer();
-
   return (
-    <Drawer open={openEditingDrawer} direction="left">
-      <DrawerContent>
+    <Drawer open={openEditingDrawer} direction="right">
+      <DrawerContent className="data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:sm:max-w-xl">
         <DrawerHeader>
           <DrawerTitle>Are you absolutely sure?</DrawerTitle>
           <DrawerDescription>This action cannot be undone.</DrawerDescription>
         </DrawerHeader>
 
         <div className="flex-1 overflow-y-auto px-4">{itemToEdit?.type}</div>
-
-        <DrawerFooter>
-          <Button>Submit</Button>
-          <Button variant="outline" onClick={onCloseDrawerButtonClick}>
-            Cancel
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );
