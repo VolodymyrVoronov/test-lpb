@@ -1,5 +1,6 @@
 import { FilePlus, Trash2 } from "lucide-react";
-import { memo, useState, type ChangeEvent } from "react";
+import { memo, useEffect, useState, type ChangeEvent } from "react";
+import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 
 import { deepEqual, getUUID } from "@/helpers";
@@ -84,6 +85,20 @@ const EditAccordion = () => {
   };
 
   const canSave = deepEqual(contentToEdit, itemToEdit?.content);
+  const allFieldsAreFilled = contentToEdit.every(
+    (item) => item.title && item.text,
+  );
+
+  useEffect(() => {
+    if (!allFieldsAreFilled) {
+      toast.error("Please fill in all fields before saving.", {
+        richColors: true,
+        position: "bottom-center",
+      });
+    } else {
+      toast.dismiss();
+    }
+  }, [allFieldsAreFilled]);
 
   return (
     <>
@@ -132,7 +147,7 @@ const EditAccordion = () => {
 
       <SaveCancelButtons
         propsSaveButton={{
-          disabled: canSave,
+          disabled: canSave || !allFieldsAreFilled,
         }}
         onCloseButtonClick={onCancelButtonClick}
         onSaveButtonClick={onSaveButtonClick}

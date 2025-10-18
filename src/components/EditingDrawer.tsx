@@ -20,7 +20,7 @@ const EditingDrawer = () => {
   );
 
   return (
-    <Drawer open={openEditingDrawer} direction="right">
+    <Drawer open={openEditingDrawer} direction="right" handleOnly>
       <DrawerContent className="data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:sm:max-w-xl">
         <DrawerHeader>
           <DrawerTitle>
