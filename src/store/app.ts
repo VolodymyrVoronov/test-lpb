@@ -13,6 +13,7 @@ import type {
   ContentAlignment,
   Device,
   IBuilderItem,
+  IBuilderItemCollapse,
   IPageSettings,
   Margin,
   Padding,
@@ -58,6 +59,10 @@ export interface IAppActions {
   setPageBackgroundColor: (color: string) => void;
   setPageBackgroundOpacity: (opacity: number) => void;
   closeEditingDrawer: () => void;
+  updateCollapseContent: (
+    id: string,
+    content: IBuilderItemCollapse["content"],
+  ) => void;
 }
 
 const initialState: IAppStore = {
@@ -437,6 +442,18 @@ export const useAppStore = create(
                 state.openEditingDrawer = false;
               }),
             ),
+
+          updateCollapseContent: (id, content) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (item && item.type === "collapse") {
+                  item.content = content;
+                }
+              }),
+            ),
         })),
         {
           partialize: (state) => {
@@ -472,6 +489,7 @@ export const useAppStore = create(
               setPageBackgroundColor,
               setPageBackgroundOpacity,
               closeEditingDrawer,
+              updateCollapseContent,
             } = state;
 
             return {
@@ -506,6 +524,7 @@ export const useAppStore = create(
               setPageBackgroundColor,
               setPageBackgroundOpacity,
               closeEditingDrawer,
+              updateCollapseContent,
             };
           },
         },

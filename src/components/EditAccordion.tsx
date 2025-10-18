@@ -1,30 +1,139 @@
+import { FilePlus, Trash2 } from "lucide-react";
+import { memo, useState, type ChangeEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { memo } from "react";
 
+import { deepEqual, getUUID } from "@/helpers";
 import { useAppStore } from "@/store/app";
+import type { IBuilderItemCollapse } from "@/types";
 
 import SaveCancelButtons from "./SaveCancelButtons";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { Textarea } from "./ui/textarea";
 
 const EditAccordion = () => {
-  const [itemToEdit, closeEditingDrawer] = useAppStore(
-    useShallow((state) => [state.itemToEdit, state.closeEditingDrawer]),
+  const [itemToEdit, closeEditingDrawer, updateCollapseContent] = useAppStore(
+    useShallow((state) => [
+      state.itemToEdit,
+      state.closeEditingDrawer,
+      state.updateCollapseContent,
+    ]),
   );
+
+  const [contentToEdit, setContentToEdit] = useState<
+    IBuilderItemCollapse["content"]
+  >(() => {
+    return itemToEdit?.type === "collapse" ? itemToEdit?.content : [];
+  });
 
   const onCancelButtonClick = (): void => {
     closeEditingDrawer();
   };
 
   const onSaveButtonClick = (): void => {
-    console.log("Save changes for", itemToEdit);
+    if (itemToEdit && itemToEdit.type === "collapse") {
+      updateCollapseContent(itemToEdit.id, contentToEdit);
+      closeEditingDrawer();
+    }
   };
+
+  const onTitleInputChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    id: string,
+  ): void => {
+    setContentToEdit((prev) => {
+      return prev.map((item) => {
+        if (item.id === id) {
+          return { ...item, title: e.target.value };
+        } else {
+          return item;
+        }
+      });
+    });
+  };
+
+  const onTextareaChange = (
+    e: ChangeEvent<HTMLTextAreaElement>,
+    id: string,
+  ): void => {
+    setContentToEdit((prev) => {
+      return prev.map((item) => {
+        if (item.id === id) {
+          return { ...item, text: e.target.value };
+        } else {
+          return item;
+        }
+      });
+    });
+  };
+
+  const onRemoveContentItemButtonClick = (id: string): void => {
+    setContentToEdit((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const onAddContentItemButtonClick = (): void => {
+    setContentToEdit((prev) => [
+      ...prev,
+      {
+        id: getUUID(),
+        title: "Lorem",
+        text: "Lorem ipsum dolor sit amet consectetur adipiscing elit",
+      },
+    ]);
+  };
+
+  const canSave = deepEqual(contentToEdit, itemToEdit?.content);
 
   return (
     <>
-      <div className="flex flex-1 flex-col overflow-y-auto px-4">
-        EditAccordion
+      <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-4">
+        {contentToEdit?.map((item) => {
+          return (
+            <div key={item.id} className="bg-muted/30 flex flex-col gap-2 p-2">
+              <div className="flex flex-col gap-1">
+                <Label htmlFor={`title-${item.id}`}>Title</Label>
+                <Input
+                  id={`title-${item.id}`}
+                  type="text"
+                  value={item.title}
+                  onChange={(e) => onTitleInputChange(e, item.id)}
+                />
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <Label htmlFor={`content-${item.id}`}>Content</Label>
+                <Textarea
+                  id={`content-${item.id}`}
+                  value={item.text}
+                  onChange={(e) => onTextareaChange(e, item.id)}
+                />
+              </div>
+
+              <div className="flex justify-end">
+                <Button
+                  onClick={() => onRemoveContentItemButtonClick(item.id)}
+                  variant="destructive"
+                  size="sm"
+                >
+                  Remove item <Trash2 />
+                </Button>
+              </div>
+            </div>
+          );
+        })}
+
+        <div className="flex justify-center">
+          <Button onClick={onAddContentItemButtonClick} variant="outline">
+            Add new item <FilePlus />
+          </Button>
+        </div>
       </div>
 
       <SaveCancelButtons
+        propsSaveButton={{
+          disabled: canSave,
+        }}
         onCloseButtonClick={onCancelButtonClick}
         onSaveButtonClick={onSaveButtonClick}
       />
