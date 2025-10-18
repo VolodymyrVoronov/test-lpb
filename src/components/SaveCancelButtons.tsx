@@ -1,3 +1,5 @@
+import { CircleX, Save } from "lucide-react";
+
 import { Button } from "./ui/button";
 
 interface ISaveCancelButtonsProps {
@@ -12,10 +14,10 @@ const SaveCancelButtons = ({
   return (
     <div className="flex w-full flex-row gap-2 p-4">
       <Button className="flex-1" variant="outline" onClick={onCloseButtonClick}>
-        Cancel
+        Cancel <CircleX />
       </Button>
       <Button className="flex-1" onClick={onSaveButtonClick}>
-        Save
+        Save <Save />
       </Button>
     </div>
   );

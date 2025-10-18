@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { lazy, memo, Suspense } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/store/app";
@@ -10,6 +10,9 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
+import Spinner from "./Spinner";
+
+const EditAccordion = lazy(() => import("./EditAccordion"));
 
 const EditingDrawer = () => {
   const [itemToEdit, openEditingDrawer] = useAppStore(
@@ -20,11 +23,24 @@ const EditingDrawer = () => {
     <Drawer open={openEditingDrawer} direction="right">
       <DrawerContent className="data-[vaul-drawer-direction=right]:w-full data-[vaul-drawer-direction=right]:sm:max-w-xl">
         <DrawerHeader>
-          <DrawerTitle>Are you absolutely sure?</DrawerTitle>
-          <DrawerDescription>This action cannot be undone.</DrawerDescription>
+          <DrawerTitle>
+            <span>Here you can edit</span>
+            <span className="text-primary underline"> {itemToEdit?.type} </span>
+            <span>component</span>
+          </DrawerTitle>
+          <DrawerDescription>
+            After editing, save the changes, or just cancel, if you don't want
+            to.
+          </DrawerDescription>
         </DrawerHeader>
 
-        <div className="flex-1 overflow-y-auto px-4">{itemToEdit?.type}</div>
+        <Suspense
+          fallback={
+            <Spinner wrapperClassName="h-screen flex items-center justify-center" />
+          }
+        >
+          <EditAccordion />
+        </Suspense>
       </DrawerContent>
     </Drawer>
   );
