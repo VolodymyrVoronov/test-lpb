@@ -22,10 +22,12 @@ const EditAccordion = () => {
     ]),
   );
 
+  const isCollapseItem = itemToEdit?.type === "collapse";
+
   const [contentToEdit, setContentToEdit] = useState<
     IBuilderItemCollapse["content"]
   >(() => {
-    return itemToEdit?.type === "collapse" ? itemToEdit?.content : [];
+    return isCollapseItem ? itemToEdit?.content : [];
   });
 
   const onCancelButtonClick = (): void => {
@@ -33,7 +35,7 @@ const EditAccordion = () => {
   };
 
   const onSaveButtonClick = (): void => {
-    if (itemToEdit && itemToEdit.type === "collapse") {
+    if (isCollapseItem) {
       updateCollapseContent(itemToEdit.id, contentToEdit);
       closeEditingDrawer();
     }
@@ -78,7 +80,7 @@ const EditAccordion = () => {
       ...prev,
       {
         id: getUUID(),
-        title: "Lorem",
+        title: "Lorem ipsum",
         text: "Lorem ipsum dolor sit amet consectetur adipiscing elit",
       },
     ]);

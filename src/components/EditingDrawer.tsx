@@ -39,7 +39,7 @@ const EditingDrawer = () => {
             <Spinner wrapperClassName="h-screen flex items-center justify-center" />
           }
         >
-          <EditAccordion />
+          {itemToEdit?.type === "collapse" && <EditAccordion />}
         </Suspense>
       </DrawerContent>
     </Drawer>
