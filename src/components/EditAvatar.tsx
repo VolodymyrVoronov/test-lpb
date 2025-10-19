@@ -204,7 +204,7 @@ const EditAvatar = () => {
                 </div>
               </div>
 
-              {!hasRing && (
+              {!hasRing && !mask && (
                 <div className="flex flex-col gap-1">
                   <Label>Rounded</Label>
 
@@ -260,20 +260,22 @@ const EditAvatar = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1">
-                <Label>Ring</Label>
+              {!mask && (
+                <div className="flex flex-col gap-1">
+                  <Label>Ring</Label>
 
-                <div className="flex w-full flex-row gap-1">
-                  <Button
-                    variant={hasRing ? "default" : "outline"}
-                    onClick={() => onToggleRingButtonClick(item.id)}
-                    className="flex-1"
-                    size="sm"
-                  >
-                    {hasRing ? "On" : "Off"}
-                  </Button>
+                  <div className="flex w-full flex-row gap-1">
+                    <Button
+                      variant={hasRing ? "default" : "outline"}
+                      onClick={() => onToggleRingButtonClick(item.id)}
+                      className="flex-1"
+                      size="sm"
+                    >
+                      {hasRing ? "On" : "Off"}
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {hasRing && (
                 <div className="flex flex-col gap-1">
