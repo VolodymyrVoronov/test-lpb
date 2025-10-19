@@ -19,6 +19,9 @@ import Spinner from "@/components/Spinner";
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),
 );
+const AvatarBuilderItems = lazy(
+  () => import("@/components/AvatarBuilderItems"),
+);
 const ContainerAlignmentSettings = lazy(
   () => import("@/components/ContainerAligmentSettings"),
 );
@@ -97,6 +100,7 @@ const Main = () => {
             }
           >
             <AccordionBuilderItems addBuilderItem={addBuilderItem} />
+            <AvatarBuilderItems addBuilderItem={addBuilderItem} />
           </Suspense>
         </LeftSide>
 
