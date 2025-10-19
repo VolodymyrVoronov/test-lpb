@@ -13,6 +13,7 @@ import type {
   ContentAlignment,
   Device,
   IBuilderItem,
+  IBuilderItemAvatar,
   IBuilderItemCollapse,
   IPageSettings,
   Margin,
@@ -62,6 +63,10 @@ export interface IAppActions {
   updateCollapseContent: (
     id: string,
     content: IBuilderItemCollapse["content"],
+  ) => void;
+  updateAvatarContent: (
+    id: string,
+    content: IBuilderItemAvatar["content"],
   ) => void;
 }
 
@@ -139,6 +144,18 @@ export const useAppStore = create(
                 view,
                 entity,
               };
+
+              set(
+                produce((state) => {
+                  state.itemToEdit = newItemToEdit;
+                }),
+              );
+            }
+
+            if (itemToEdit && itemToEdit.type === "avatar") {
+              const { id, type, content } = itemToEdit;
+
+              const newItemToEdit: IBuilderItem = { id, type, content };
 
               set(
                 produce((state) => {
@@ -454,6 +471,18 @@ export const useAppStore = create(
                 }
               }),
             ),
+
+          updateAvatarContent: (id, content) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (item && item.type === "avatar") {
+                  item.content = content;
+                }
+              }),
+            ),
         })),
         {
           partialize: (state) => {
@@ -490,6 +519,7 @@ export const useAppStore = create(
               setPageBackgroundOpacity,
               closeEditingDrawer,
               updateCollapseContent,
+              updateAvatarContent,
             } = state;
 
             return {
@@ -525,6 +555,7 @@ export const useAppStore = create(
               setPageBackgroundOpacity,
               closeEditingDrawer,
               updateCollapseContent,
+              updateAvatarContent,
             };
           },
         },

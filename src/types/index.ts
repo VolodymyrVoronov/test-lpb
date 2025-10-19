@@ -19,9 +19,7 @@ export type Mask =
   | "mask-triangle"
   | "mask-triangle-2"
   | "mask-triangle-3"
-  | "mask-triangle-4"
-  | "mask-half-1"
-  | "mask-half-2";
+  | "mask-triangle-4";
 
 export type Badge =
   | "badge-outline"
@@ -114,7 +112,16 @@ export interface IBuilderItemAvatar extends IBuilderItemBase {
     image: string;
     size?: "xs" | "sm" | "md" | "lg" | "xl";
     mask?: Mask;
-    rounded?: "none" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "full";
+    rounded?:
+      | "none"
+      | "xs"
+      | "sm"
+      | "md"
+      | "lg"
+      | "xl"
+      | "2xl"
+      | "3xl"
+      | "full";
     hasRing?: boolean;
     ringColor?: string;
     hasPresenceIndicator?: boolean;

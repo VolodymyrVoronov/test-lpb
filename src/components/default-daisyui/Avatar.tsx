@@ -30,7 +30,7 @@ const Avatar = ({ content }: IBuilderItemAvatar) => {
             size === "md" && "w-16",
             size === "lg" && "w-24",
             size === "xl" && "w-32",
-            mask ? `${mask}` : "",
+            mask ? `mask ${mask}` : "",
           )}
         >
           <img src={image} />
