@@ -25,6 +25,19 @@ const avatarBuilderItems: {
   },
 ];
 
+const avatarDefaultData: IBuilderItemAvatar["content"] = [
+  {
+    id: getUUID(),
+    image: "./avatar-default-img-01.webp",
+    rounded: "none",
+    hasRing: false,
+    ringColor: undefined,
+    hasPresenceIndicator: false,
+    size: "md",
+    mask: undefined,
+  },
+];
+
 interface IAvatarBuilderItemsProps {
   addBuilderItem: (item: IBuilderItem) => void;
 }
@@ -34,7 +47,7 @@ const AvatarBuilderItems = ({ addBuilderItem }: IAvatarBuilderItemsProps) => {
     const newAvatar: IBuilderItemAvatar = {
       id: getUUID(),
       type: "avatar",
-      content: [],
+      content: avatarDefaultData,
       container: DEFAULT_CONTAINER,
     };
 

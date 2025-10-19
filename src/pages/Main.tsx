@@ -12,6 +12,7 @@ import BuilderItem from "@/components/BuilderItem";
 import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
 import Accordion from "@/components/default-daisyui/Accordion";
+import Avatar from "@/components/default-daisyui/Avatar";
 import LeftSide from "@/components/LeftSide";
 import RightSide from "@/components/RightSide";
 import Spinner from "@/components/Spinner";
@@ -119,6 +120,7 @@ const Main = () => {
                   {item.type === "collapse" && (
                     <Accordion key={item.id} {...item} />
                   )}
+                  {item.type === "avatar" && <Avatar key={item.id} {...item} />}
                 </BuilderItem>
               ))}
             </BuilderItems>
