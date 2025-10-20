@@ -8,12 +8,19 @@ const Badge = ({ content }: IBuilderItemBadge) => {
     const { id, text, icon, size, badge, iconPosition } = item;
 
     return (
-      <div key={id} className={cn("badge px-3", size, badge)}>
+      <div
+        key={id}
+        className={cn(
+          "badge flex flex-row items-center justify-center gap-2 px-3",
+          size,
+          badge,
+        )}
+      >
         {icon && iconPosition === "start" && (
           <span className={cn("size-[1em]")}>{icon}</span>
         )}
 
-        {text}
+        {text && <span>{text}</span>}
 
         {icon && iconPosition === "end" && (
           <span className={cn("size-[1em]")}>{icon}</span>

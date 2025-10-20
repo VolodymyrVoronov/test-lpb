@@ -157,6 +157,7 @@ const EditAvatar = () => {
       });
     });
   };
+
   const canSave = deepEqual(contentToEdit, itemToEdit?.content);
 
   return (

@@ -14,6 +14,7 @@ import Spinner from "./Spinner";
 
 const EditAccordion = lazy(() => import("./EditAccordion"));
 const EditAvatar = lazy(() => import("./EditAvatar"));
+const EditBadge = lazy(() => import("./EditBadge"));
 
 const EditingDrawer = () => {
   const [itemToEdit, openEditingDrawer] = useAppStore(
@@ -42,6 +43,7 @@ const EditingDrawer = () => {
         >
           {itemToEdit?.type === "collapse" && <EditAccordion />}
           {itemToEdit?.type === "avatar" && <EditAvatar />}
+          {itemToEdit?.type === "badge" && <EditBadge />}
         </Suspense>
       </DrawerContent>
     </Drawer>
