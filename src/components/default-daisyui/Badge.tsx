@@ -8,7 +8,7 @@ const Badge = ({ content }: IBuilderItemBadge) => {
     const { id, text, icon, size, badge, iconPosition } = item;
 
     return (
-      <div key={id} className={cn("badge", size, badge)}>
+      <div key={id} className={cn("badge px-3", size, badge)}>
         {icon && iconPosition === "start" && (
           <span className={cn("size-[1em]")}>{icon}</span>
         )}

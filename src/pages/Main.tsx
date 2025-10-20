@@ -25,6 +25,7 @@ const AccordionBuilderItems = lazy(
 const AvatarBuilderItems = lazy(
   () => import("@/components/AvatarBuilderItems"),
 );
+const BadgeBuilderItems = lazy(() => import("@/components/BadgeBuilderItems"));
 const ContainerAlignmentSettings = lazy(
   () => import("@/components/ContainerAligmentSettings"),
 );
@@ -104,6 +105,7 @@ const Main = () => {
           >
             <AccordionBuilderItems addBuilderItem={addBuilderItem} />
             <AvatarBuilderItems addBuilderItem={addBuilderItem} />
+            <BadgeBuilderItems addBuilderItem={addBuilderItem} />
           </Suspense>
         </LeftSide>
 
