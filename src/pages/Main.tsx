@@ -11,11 +11,13 @@ import Builder from "@/components/Builder";
 import BuilderItem from "@/components/BuilderItem";
 import BuilderItems from "@/components/BuilderItems";
 import BuilderWrapper from "@/components/BuilderWrapper";
-import Accordion from "@/components/default-daisyui/Accordion";
-import Avatar from "@/components/default-daisyui/Avatar";
 import LeftSide from "@/components/LeftSide";
 import RightSide from "@/components/RightSide";
 import Spinner from "@/components/Spinner";
+
+import Accordion from "@/components/default-daisyui/Accordion";
+import Avatar from "@/components/default-daisyui/Avatar";
+import Badge from "@/components/default-daisyui/Badge";
 
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),
@@ -121,6 +123,7 @@ const Main = () => {
                     <Accordion key={item.id} {...item} />
                   )}
                   {item.type === "avatar" && <Avatar key={item.id} {...item} />}
+                  {item.type === "badge" && <Badge key={item.id} {...item} />}
                 </BuilderItem>
               ))}
             </BuilderItems>

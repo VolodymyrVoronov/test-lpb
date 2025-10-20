@@ -134,8 +134,9 @@ export interface IBuilderItemBadge extends IBuilderItemBase {
     id: string;
     text?: string;
     icon?: JSX.Element;
-    size?: BadgeSize[];
-    badge?: Badge;
+    iconPosition?: "start" | "end";
+    size?: BadgeSize;
+    badge?: Badge[];
   }[];
 }
 
