@@ -11,6 +11,7 @@ const IconSelector = ({ value, onSelect }: IIconSelectorProps) => {
   return (
     <div className="flex flex-col items-center gap-2">
       <IconPicker
+        hideSearch
         value={value || ""}
         onChange={(v) => onSelect(v)}
         containerStyles={{
