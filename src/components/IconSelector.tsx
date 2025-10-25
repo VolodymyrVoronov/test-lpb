@@ -1,4 +1,5 @@
 import { IconPicker, type IconType } from "@locaop/icon-picker";
+import { memo } from "react";
 
 interface IIconSelectorProps {
   value?: IconType | "";
@@ -21,4 +22,4 @@ const IconSelector = ({ value, onSelect }: IIconSelectorProps) => {
   );
 };
 
-export default IconSelector;
+export default memo(IconSelector);

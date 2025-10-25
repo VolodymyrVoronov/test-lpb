@@ -1,5 +1,6 @@
+import type { IconType } from "@locaop/icon-picker";
 import { Smile } from "lucide-react";
-import { memo, useState, type ChangeEvent } from "react";
+import { lazy, memo, Suspense, useState, type ChangeEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BADGE_SIZES, BADGE_TYPES } from "@/constants";
@@ -7,12 +8,13 @@ import { deepEqual } from "@/helpers";
 import { useAppStore } from "@/store/app";
 import type { Badge, IBuilderItemBadge } from "@/types";
 
-import type { IconType } from "@locaop/icon-picker";
-import IconSelector from "./IconSelector";
 import SaveCancelButtons from "./SaveCancelButtons";
+import Spinner from "./Spinner";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+
+const IconSelector = lazy(() => import("./IconSelector"));
 
 const EditBadge = () => {
   const [itemToEdit, closeEditingDrawer, updateBadgeContent] = useAppStore(
@@ -177,12 +179,18 @@ const EditBadge = () => {
                 <Label>Icon </Label>
 
                 <div className="flex w-full flex-row flex-wrap gap-1">
-                  <IconSelector
-                    value={icon}
-                    onSelect={(value) => {
-                      onIconSelect(value, item.id);
-                    }}
-                  />
+                  <Suspense
+                    fallback={
+                      <Spinner wrapperClassName="h-screen flex items-center justify-center" />
+                    }
+                  >
+                    <IconSelector
+                      value={icon}
+                      onSelect={(value) => {
+                        onIconSelect(value, item.id);
+                      }}
+                    />
+                  </Suspense>
                 </div>
               </div>
 
