@@ -1,3 +1,4 @@
+import { IconPickerItem } from "@locaop/icon-picker";
 import { memo } from "react";
 
 import { cn } from "@/lib/utils";
@@ -17,13 +18,13 @@ const Badge = ({ content }: IBuilderItemBadge) => {
         )}
       >
         {icon && iconPosition === "start" && (
-          <span className={cn("size-[1em]")}>{icon}</span>
+          <IconPickerItem icon={icon} size={24} />
         )}
 
         {text && <span>{text}</span>}
 
         {icon && iconPosition === "end" && (
-          <span className={cn("size-[1em]")}>{icon}</span>
+          <IconPickerItem icon={icon} size={24} />
         )}
       </div>
     );

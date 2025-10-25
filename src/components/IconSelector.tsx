@@ -1,0 +1,24 @@
+import { IconPicker, type IconType } from "@locaop/icon-picker";
+
+interface IIconSelectorProps {
+  value?: IconType | "";
+
+  onSelect: (value: IconType | "") => void;
+}
+
+const IconSelector = ({ value, onSelect }: IIconSelectorProps) => {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <IconPicker
+        value={value || ""}
+        onChange={(v) => onSelect(v)}
+        containerStyles={{
+          name: "icon-picker-container",
+          styles: "background: #ff97cc;",
+        }}
+      />
+    </div>
+  );
+};
+
+export default IconSelector;

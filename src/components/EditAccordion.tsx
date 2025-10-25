@@ -106,30 +106,32 @@ const EditAccordion = () => {
     <>
       <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-4">
         {contentToEdit?.map((item) => {
+          const { id, title, text } = item;
+
           return (
-            <div key={item.id} className="bg-muted/30 flex flex-col gap-2 p-2">
+            <div key={id} className="bg-muted/30 flex flex-col gap-2 p-2">
               <div className="flex flex-col gap-1">
-                <Label htmlFor={`title-${item.id}`}>Title</Label>
+                <Label htmlFor={`title-${id}`}>Title</Label>
                 <Input
-                  id={`title-${item.id}`}
+                  id={`title-${id}`}
                   type="text"
-                  value={item.title}
-                  onChange={(e) => onTitleInputChange(e, item.id)}
+                  value={title}
+                  onChange={(e) => onTitleInputChange(e, id)}
                 />
               </div>
 
               <div className="flex flex-col gap-1">
-                <Label htmlFor={`content-${item.id}`}>Content</Label>
+                <Label htmlFor={`content-${id}`}>Content</Label>
                 <Textarea
-                  id={`content-${item.id}`}
-                  value={item.text}
-                  onChange={(e) => onTextareaChange(e, item.id)}
+                  id={`content-${id}`}
+                  value={text}
+                  onChange={(e) => onTextareaChange(e, id)}
                 />
               </div>
 
               <div className="flex justify-end">
                 <Button
-                  onClick={() => onRemoveContentItemButtonClick(item.id)}
+                  onClick={() => onRemoveContentItemButtonClick(id)}
                   variant="destructive"
                   size="sm"
                 >

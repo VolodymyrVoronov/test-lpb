@@ -31,6 +31,8 @@ const badgeDefaultData: IBuilderItemBadge["content"] = [
     text: "Badge",
     badge: ["badge-primary"],
     size: "badge-md",
+    icon: "",
+    iconPosition: "start",
   },
 ];
 
@@ -58,7 +60,7 @@ const BadgeBuilderItems = ({ addBuilderItem }: IBadgeBuilderItemsProps) => {
             <TooltipTrigger asChild className="cursor-pointer">
               <Button
                 size="sm"
-                className="w-fit flex-grow"
+                className="w-fit grow"
                 onClick={onAddButtonClick}
               >
                 {item.title} <Plus className="size-3" />

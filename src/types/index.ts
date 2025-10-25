@@ -1,3 +1,4 @@
+import type { IconType } from "@locaop/icon-picker";
 import type { JSX } from "react";
 
 export type Device = "mobile" | "tablet" | "desktop" | "full";
@@ -133,7 +134,7 @@ export interface IBuilderItemBadge extends IBuilderItemBase {
   content: {
     id: string;
     text?: string;
-    icon?: JSX.Element;
+    icon?: IconType | "";
     iconPosition?: "start" | "end";
     size?: BadgeSize;
     badge?: Badge[];
