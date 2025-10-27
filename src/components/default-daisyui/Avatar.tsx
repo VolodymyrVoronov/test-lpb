@@ -4,6 +4,7 @@ import type { IBuilderItemAvatar } from "@/types";
 const Avatar = ({ content }: IBuilderItemAvatar) => {
   return content.map((item) => {
     const {
+      id,
       image,
       hasPresenceIndicator,
       hasRing,
@@ -15,7 +16,7 @@ const Avatar = ({ content }: IBuilderItemAvatar) => {
 
     return (
       <div
-        key={item.id}
+        key={id}
         className={cn("avatar", hasPresenceIndicator ? "avatar-online" : "")}
       >
         <div

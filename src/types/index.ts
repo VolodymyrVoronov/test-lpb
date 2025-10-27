@@ -150,7 +150,6 @@ export interface IBuilderItemCard extends IBuilderItemBase {
     image?: string;
     revert?: boolean;
     size?: CardSize;
-    badge?: IBuilderItemBadge[];
     link?: {
       text: string;
       href: string;

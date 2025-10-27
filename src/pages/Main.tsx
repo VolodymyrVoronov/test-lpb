@@ -18,6 +18,7 @@ import Spinner from "@/components/Spinner";
 import Accordion from "@/components/default-daisyui/Accordion";
 import Avatar from "@/components/default-daisyui/Avatar";
 import Badge from "@/components/default-daisyui/Badge";
+import Card from "@/components/default-daisyui/Card";
 
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),
@@ -26,6 +27,7 @@ const AvatarBuilderItems = lazy(
   () => import("@/components/AvatarBuilderItems"),
 );
 const BadgeBuilderItems = lazy(() => import("@/components/BadgeBuilderItems"));
+const CardBuilderItems = lazy(() => import("@/components/CardBuilderItems"));
 const ContainerAlignmentSettings = lazy(
   () => import("@/components/ContainerAligmentSettings"),
 );
@@ -38,7 +40,6 @@ const ContainerPaddingSettings = lazy(
 const ContainerWidthSettings = lazy(
   () => import("@/components/ContainerWidthSettings"),
 );
-const MainHeader = lazy(() => import("@/components/MainHeader"));
 const ContainerBgImageSettings = lazy(
   () => import("@/components/ContainerBgImageSettings"),
 );
@@ -49,6 +50,7 @@ const ContainerItemSettings = lazy(
   () => import("@/components/ContainerItemSettings"),
 );
 const PageSettings = lazy(() => import("@/components/PageSettings"));
+const MainHeader = lazy(() => import("@/components/MainHeader"));
 const EditingDrawer = lazy(() => import("@/components/EditingDrawer"));
 
 const Main = () => {
@@ -106,6 +108,7 @@ const Main = () => {
             <AccordionBuilderItems addBuilderItem={addBuilderItem} />
             <AvatarBuilderItems addBuilderItem={addBuilderItem} />
             <BadgeBuilderItems addBuilderItem={addBuilderItem} />
+            <CardBuilderItems addBuilderItem={addBuilderItem} />
           </Suspense>
         </LeftSide>
 
@@ -126,6 +129,7 @@ const Main = () => {
                   )}
                   {item.type === "avatar" && <Avatar key={item.id} {...item} />}
                   {item.type === "badge" && <Badge key={item.id} {...item} />}
+                  {item.type === "card" && <Card key={item.id} {...item} />}
                 </BuilderItem>
               ))}
             </BuilderItems>

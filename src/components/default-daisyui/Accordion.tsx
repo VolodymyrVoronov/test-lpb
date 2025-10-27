@@ -3,13 +3,10 @@ import type { IBuilderItemCollapse } from "@/types";
 const Accordion = ({ view, content }: IBuilderItemCollapse) => {
   if (view === "accordion-simple") {
     return content.map((item, index) => {
-      const { title, text } = item;
+      const { id, title, text } = item;
 
       return (
-        <div
-          key={item.id}
-          className="bg-base-100 border-base-300 collapse border"
-        >
+        <div key={id} className="bg-base-100 border-base-300 collapse border">
           <input
             type="radio"
             name="my-accordion-1"
@@ -26,11 +23,11 @@ const Accordion = ({ view, content }: IBuilderItemCollapse) => {
 
   if (view === "accordion-with-arrows") {
     return content.map((item, index) => {
-      const { title, text } = item;
+      const { id, title, text } = item;
 
       return (
         <div
-          key={item.id}
+          key={id}
           className="collapse-arrow bg-base-100 border-base-300 collapse border"
         >
           <input
@@ -49,11 +46,11 @@ const Accordion = ({ view, content }: IBuilderItemCollapse) => {
 
   if (view === "accordion-with-plus-minus") {
     return content.map((item, index) => {
-      const { title, text } = item;
+      const { id, title, text } = item;
 
       return (
         <div
-          key={item.id}
+          key={id}
           className="collapse-plus bg-base-100 border-base-300 collapse border"
         >
           <input
@@ -74,11 +71,11 @@ const Accordion = ({ view, content }: IBuilderItemCollapse) => {
     return (
       <div className="join join-vertical bg-base-100">
         {content.map((item, index) => {
-          const { title, text } = item;
+          const { id, title, text } = item;
 
           return (
             <div
-              key={item.id}
+              key={id}
               className="collapse-arrow join-item border-base-300 collapse border"
             >
               <input
