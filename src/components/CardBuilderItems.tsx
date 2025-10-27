@@ -37,8 +37,8 @@ const cardDefaultData: IBuilderItemCard["content"] = [
       text: "Shadcn UI",
       href: "https://ui.shadcn.com/",
     },
-    textColor: "text-black",
-    backgroundColor: "bg-white",
+    textColor: "#000000",
+    backgroundColor: "#ffffff",
   },
 ];
 
@@ -59,7 +59,7 @@ const CardBuilderItems = ({ addBuilderItem }: ICardBuilderItemsProps) => {
   };
 
   return (
-    <CollapsableSection title="Badge">
+    <CollapsableSection title="Card">
       <div className="flex flex-row flex-wrap gap-2">
         {cardBuilderItems.map((item) => (
           <Tooltip key={item.id}>

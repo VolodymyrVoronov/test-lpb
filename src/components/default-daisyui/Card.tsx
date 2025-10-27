@@ -21,12 +21,11 @@ const Card = ({ content }: IBuilderItemCard) => {
       return (
         <div
           key={id}
-          className={cn(
-            "card w-96 shadow-sm",
-            size,
-            textColor,
-            backgroundColor,
-          )}
+          className={cn("card w-96 shadow-sm", size)}
+          style={{
+            color: textColor,
+            backgroundColor: backgroundColor,
+          }}
         >
           <div className="card-body">
             <h2 className="card-title">{title}</h2>
@@ -56,7 +55,11 @@ const Card = ({ content }: IBuilderItemCard) => {
     return (
       <div
         key={id}
-        className={cn("card w-96 shadow-sm", size, textColor, backgroundColor)}
+        className={cn("card w-96 shadow-sm", size)}
+        style={{
+          color: textColor,
+          backgroundColor: backgroundColor,
+        }}
       >
         {image ? (
           <figure>
