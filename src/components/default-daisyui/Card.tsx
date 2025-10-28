@@ -17,9 +17,6 @@ const Card = ({ content }: IBuilderItemCard) => {
       backgroundColor,
     } = item;
 
-    console.log(textColor);
-    console.log(backgroundColor);
-
     if (revert) {
       return (
         <div
