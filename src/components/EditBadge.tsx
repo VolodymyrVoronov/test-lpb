@@ -1,10 +1,11 @@
-import type { IconType } from "@locaop/icon-picker";
+import { IconPickerItem, type IconType } from "@locaop/icon-picker";
 import { Smile } from "lucide-react";
 import { lazy, memo, Suspense, useState, type ChangeEvent } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BADGE_SIZES, BADGE_TYPES } from "@/constants";
 import { deepEqual } from "@/helpers";
+import { cn } from "@/lib/utils";
 import { useAppStore } from "@/store/app";
 import type { Badge, IBuilderItemBadge } from "@/types";
 
@@ -128,7 +129,28 @@ const EditBadge = () => {
           const { id, text, icon, size, badge, iconPosition } = item;
 
           return (
-            <div key={item.id} className="bg-muted/30 flex flex-col gap-4 p-2">
+            <div key={id} className="bg-muted/30 flex flex-col gap-4 p-2">
+              <div className="flex flex-row items-center justify-center">
+                <div
+                  key={id}
+                  className={cn(
+                    "badge flex flex-row items-center justify-center gap-2 px-3",
+                    size,
+                    badge,
+                  )}
+                >
+                  {icon && iconPosition === "start" && (
+                    <IconPickerItem icon={icon} size={16} color="inherit" />
+                  )}
+
+                  {text && <span>{text}</span>}
+
+                  {icon && iconPosition === "end" && (
+                    <IconPickerItem icon={icon} size={16} color="inherit" />
+                  )}
+                </div>
+              </div>
+
               <div className="flex flex-col gap-1">
                 <Label htmlFor={`text-${id}`}>Text</Label>
                 <Input
@@ -147,7 +169,7 @@ const EditBadge = () => {
                     <Button
                       key={bz}
                       variant={size === bz ? "default" : "outline"}
-                      onClick={() => onSizeButtonClick(bz, item.id)}
+                      onClick={() => onSizeButtonClick(bz, id)}
                       className="flex-1"
                       size="sm"
                     >
@@ -165,7 +187,7 @@ const EditBadge = () => {
                     <Button
                       key={bt}
                       variant={badge?.includes(bt) ? "default" : "outline"}
-                      onClick={() => onBadgeTypeButtonClick(bt, item.id)}
+                      onClick={() => onBadgeTypeButtonClick(bt, id)}
                       className="flex-1"
                       size="sm"
                     >
@@ -187,7 +209,7 @@ const EditBadge = () => {
                     <IconSelector
                       value={icon}
                       onSelect={(value) => {
-                        onIconSelect(value, item.id);
+                        onIconSelect(value, id);
                       }}
                     />
                   </Suspense>
@@ -201,9 +223,7 @@ const EditBadge = () => {
                   <div className="flex w-full flex-row flex-wrap gap-1">
                     <Button
                       variant={iconPosition === "start" ? "default" : "outline"}
-                      onClick={() =>
-                        onIconPositionButtonClick("start", item.id)
-                      }
+                      onClick={() => onIconPositionButtonClick("start", id)}
                       className="flex-1"
                       size="sm"
                     >
@@ -212,7 +232,7 @@ const EditBadge = () => {
                     </Button>
                     <Button
                       variant={iconPosition === "end" ? "default" : "outline"}
-                      onClick={() => onIconPositionButtonClick("end", item.id)}
+                      onClick={() => onIconPositionButtonClick("end", id)}
                       className="flex-1"
                       size="sm"
                     >

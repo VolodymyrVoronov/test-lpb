@@ -120,3 +120,11 @@ export const BADGE_TYPES = [
   "badge-warning",
   "badge-error",
 ] as const;
+
+export const CARD_SIZES = [
+  "card-xs",
+  "card-sm",
+  "card-md",
+  "card-lg",
+  "card-xl",
+] as const;

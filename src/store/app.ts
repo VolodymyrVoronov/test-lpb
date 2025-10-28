@@ -15,6 +15,7 @@ import type {
   IBuilderItem,
   IBuilderItemAvatar,
   IBuilderItemBadge,
+  IBuilderItemCard,
   IBuilderItemCollapse,
   IPageSettings,
   Margin,
@@ -73,6 +74,7 @@ export interface IAppActions {
     id: string,
     content: IBuilderItemBadge["content"],
   ) => void;
+  updateCardContent: (id: string, content: IBuilderItemCard["content"]) => void;
 }
 
 const initialState: IAppStore = {
@@ -170,6 +172,18 @@ export const useAppStore = create(
             }
 
             if (itemToEdit && itemToEdit.type === "badge") {
+              const { id, type, content } = itemToEdit;
+
+              const newItemToEdit: IBuilderItem = { id, type, content };
+
+              set(
+                produce((state) => {
+                  state.itemToEdit = newItemToEdit;
+                }),
+              );
+            }
+
+            if (itemToEdit && itemToEdit.type === "card") {
               const { id, type, content } = itemToEdit;
 
               const newItemToEdit: IBuilderItem = { id, type, content };
@@ -512,6 +526,18 @@ export const useAppStore = create(
                 }
               }),
             ),
+
+          updateCardContent: (id, content) =>
+            set(
+              produce((state: IAppStore) => {
+                const { items } = state;
+                const item = items.find((i) => i.id === id);
+
+                if (item && item.type === "card") {
+                  item.content = content;
+                }
+              }),
+            ),
         })),
         {
           partialize: (state) => {
@@ -550,6 +576,7 @@ export const useAppStore = create(
               updateCollapseContent,
               updateAvatarContent,
               updateBadgeContent,
+              updateCardContent,
             } = state;
 
             return {
@@ -587,6 +614,7 @@ export const useAppStore = create(
               updateCollapseContent,
               updateAvatarContent,
               updateBadgeContent,
+              updateCardContent,
             };
           },
         },

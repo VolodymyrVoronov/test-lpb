@@ -17,14 +17,17 @@ const Card = ({ content }: IBuilderItemCard) => {
       backgroundColor,
     } = item;
 
+    console.log(textColor);
+    console.log(backgroundColor);
+
     if (revert) {
       return (
         <div
           key={id}
           className={cn("card w-96 shadow-sm", size)}
           style={{
-            color: textColor,
-            backgroundColor: backgroundColor,
+            color: `rgb(${textColor})`,
+            backgroundColor: `rgb(${backgroundColor})`,
           }}
         >
           <div className="card-body">
@@ -32,11 +35,15 @@ const Card = ({ content }: IBuilderItemCard) => {
 
             <p>{text}</p>
 
-            {link ? (
+            {link?.text && link?.href ? (
               <div className="card-actions justify-end">
                 <button className="btn btn-primary" type="button">
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.text}
+                  <a
+                    href={link?.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {link?.text}
                   </a>
                 </button>
               </div>
@@ -57,8 +64,8 @@ const Card = ({ content }: IBuilderItemCard) => {
         key={id}
         className={cn("card w-96 shadow-sm", size)}
         style={{
-          color: textColor,
-          backgroundColor: backgroundColor,
+          color: `rgb(${textColor})`,
+          backgroundColor: `rgb(${backgroundColor})`,
         }}
       >
         {image ? (
@@ -72,11 +79,11 @@ const Card = ({ content }: IBuilderItemCard) => {
 
           <p>{text}</p>
 
-          {link ? (
+          {link?.text && link?.href ? (
             <div className="card-actions justify-end">
               <button className="btn btn-primary" type="button">
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.text}
+                <a href={link?.href} target="_blank" rel="noopener noreferrer">
+                  {link?.text}
                 </a>
               </button>
             </div>

@@ -2,7 +2,7 @@ import { Plus } from "lucide-react";
 import { memo } from "react";
 
 import { DEFAULT_CARD_IMAGE, DEFAULT_CONTAINER } from "@/constants";
-import { getUUID } from "@/helpers";
+import { getUUID, hexToRgbObject } from "@/helpers";
 import type { IBuilderItemCard } from "@/types";
 
 import {
@@ -37,8 +37,8 @@ const cardDefaultData: IBuilderItemCard["content"] = [
       text: "Shadcn UI",
       href: "https://ui.shadcn.com/",
     },
-    textColor: "#000000",
-    backgroundColor: "#ffffff",
+    textColor: hexToRgbObject("#000000"),
+    backgroundColor: hexToRgbObject("#ffffff"),
   },
 ];
 
