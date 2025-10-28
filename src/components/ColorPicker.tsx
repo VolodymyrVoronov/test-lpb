@@ -1,5 +1,5 @@
 import { Check, RotateCw, XIcon } from "lucide-react";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { hexToRgbObject, rgbToHex } from "@/helpers";
 
@@ -25,6 +25,8 @@ const ColorPicker = ({
   onColorApplied,
   onColorReset,
 }: IColorPickerProps) => {
+  const id = useId();
+
   const colorRef = useRef<HTMLInputElement>(null);
 
   const [openColorPopover, setOpenColorPopover] = useState(false);
@@ -72,14 +74,14 @@ const ColorPicker = ({
           <PopoverContent className="w-fit">
             <div className="flex flex-col gap-2">
               <label
-                htmlFor="color"
+                htmlFor={`color-${id}`}
                 className="w-full cursor-pointer text-center font-semibold"
               >
                 {colorAsHex}
 
                 <input
                   ref={colorRef}
-                  id="color"
+                  id={`color-${id}`}
                   className="w-full cursor-pointer"
                   type="color"
                   defaultValue={colorAsHex}
