@@ -7,7 +7,7 @@ import type { Device } from "@/types";
 export const calculateContainerWidth = (device?: Device): string => {
   switch (device) {
     case "mobile":
-      return "w-[340px]";
+      return "w-[375px]";
     case "tablet":
       return "w-[768px]";
     case "desktop":

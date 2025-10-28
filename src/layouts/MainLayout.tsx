@@ -16,9 +16,9 @@ const MainLayout = ({
   return (
     <div
       className={cn(
-        "grid h-[100svh] w-full [grid-template-columns:300px_1fr_300px] [grid-template-rows:auto_1fr_auto] [grid-template-areas:'header_header_header''left_builder_right''footer_footer_footer']",
+        "grid h-svh w-full grid-cols-[300px_1fr_300px] grid-rows-[auto_1fr_auto] [grid-template-areas:'header_header_header''left_builder_right''footer_footer_footer']",
         mode === "preview" &&
-          "[grid-template-columns:1fr] [grid-template-areas:'header_header_header''builder_builder_builder''footer_footer_footer']",
+          "grid-cols-[1fr] [grid-template-areas:'header_header_header''builder_builder_builder''footer_footer_footer']",
       )}
     >
       <header className="border-b [grid-area:header]">{header}</header>
