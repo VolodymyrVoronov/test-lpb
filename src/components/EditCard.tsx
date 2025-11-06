@@ -279,47 +279,49 @@ const EditCard = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-row gap-2">
-                  <Label>Revert</Label>
+              {image ? (
+                <div className="flex flex-col gap-2">
+                  <div className="flex flex-row gap-2">
+                    <Label>Revert</Label>
 
-                  <div
-                    className="group inline-flex items-center gap-2"
-                    data-state={revert ? "checked" : "unchecked"}
-                  >
-                    <span
-                      id={`${id}-no`}
-                      className="group-data-[state=unchecked]:text-muted-foreground/70 cursor-pointer text-left text-sm font-medium"
-                      aria-controls={id}
-                      onClick={() => onRevertButtonToggle(id)}
+                    <div
+                      className="group inline-flex items-center gap-2"
+                      data-state={revert ? "checked" : "unchecked"}
                     >
-                      No
-                    </span>
-                    <Switch
-                      id={id}
-                      checked={revert}
-                      onCheckedChange={() => onRevertButtonToggle(id)}
-                      aria-labelledby={`${id}-yes ${id}-no`}
-                      className="cursor-pointer"
-                    />
+                      <span
+                        id={`${id}-no`}
+                        className="group-data-[state=unchecked]:text-muted-foreground/70 cursor-pointer text-left text-sm font-medium"
+                        aria-controls={id}
+                        onClick={() => onRevertButtonToggle(id)}
+                      >
+                        No
+                      </span>
+                      <Switch
+                        id={id}
+                        checked={revert}
+                        onCheckedChange={() => onRevertButtonToggle(id)}
+                        aria-labelledby={`${id}-yes ${id}-no`}
+                        className="cursor-pointer"
+                      />
 
-                    <span
-                      id={`${id}-yes`}
-                      className="group-data-[state=checked]:text-muted-foreground/70 cursor-pointer text-right text-sm font-medium"
-                      aria-controls={id}
-                      onClick={() => onRevertButtonToggle(id)}
-                    >
-                      Yes
-                    </span>
+                      <span
+                        id={`${id}-yes`}
+                        className="group-data-[state=checked]:text-muted-foreground/70 cursor-pointer text-right text-sm font-medium"
+                        aria-controls={id}
+                        onClick={() => onRevertButtonToggle(id)}
+                      >
+                        Yes
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-                <span className="text-muted-foreground text-xs">
-                  If <strong>No</strong>, the image will be displayed on the
-                  top. If <strong>Yes</strong>, the image will be displayed on
-                  the bottom.
-                </span>
-              </div>
+                  <span className="text-muted-foreground text-xs">
+                    If <strong>No</strong>, the image will be displayed on the
+                    top. If <strong>Yes</strong>, the image will be displayed on
+                    the bottom.
+                  </span>
+                </div>
+              ) : null}
 
               <div className="flex flex-col gap-1">
                 <Label>Size</Label>
