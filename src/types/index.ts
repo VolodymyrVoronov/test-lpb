@@ -161,10 +161,10 @@ export interface IBuilderItemCard extends IBuilderItemBase {
 
 export interface IBuilderItemCarousel extends IBuilderItemBase {
   type: "carousel";
-  orientation?: "carousel-horizontal" | "carousel-vertical";
   content: {
     id: string;
-    image: string;
+    orientation?: "carousel-horizontal" | "carousel-vertical";
+    images: { id: string; image: string }[];
   }[];
 }
 

@@ -19,6 +19,7 @@ import Accordion from "@/components/default-daisyui/Accordion";
 import Avatar from "@/components/default-daisyui/Avatar";
 import Badge from "@/components/default-daisyui/Badge";
 import Card from "@/components/default-daisyui/Card";
+import Carousel from "@/components/default-daisyui/Carousel";
 
 const AccordionBuilderItems = lazy(
   () => import("@/components/AccordionBuilderItems"),
@@ -130,6 +131,9 @@ const Main = () => {
                   {item.type === "avatar" && <Avatar key={item.id} {...item} />}
                   {item.type === "badge" && <Badge key={item.id} {...item} />}
                   {item.type === "card" && <Card key={item.id} {...item} />}
+                  {item.type === "carousel" && (
+                    <Carousel key={item.id} {...item} />
+                  )}
                 </BuilderItem>
               ))}
             </BuilderItems>
