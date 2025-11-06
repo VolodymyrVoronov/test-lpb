@@ -194,6 +194,18 @@ export const useAppStore = create(
                 }),
               );
             }
+
+            if (itemToEdit && itemToEdit.type === "carousel") {
+              const { id, type, content } = itemToEdit;
+
+              const newItemToEdit: IBuilderItem = { id, type, content };
+
+              set(
+                produce((state) => {
+                  state.itemToEdit = newItemToEdit;
+                }),
+              );
+            }
           },
 
           addBuilderItem: (item) =>

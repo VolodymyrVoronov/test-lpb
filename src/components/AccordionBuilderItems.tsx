@@ -91,7 +91,7 @@ const AccordionBuilderItems = ({
             <TooltipTrigger asChild className="cursor-pointer">
               <Button
                 size="sm"
-                className="w-fit flex-grow"
+                className="w-fit grow"
                 onClick={() => onAddButtonClick(item.view)}
               >
                 {item.title} <Plus className="size-3" />

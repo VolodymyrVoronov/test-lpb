@@ -43,6 +43,7 @@ const ContainerWidthSettings = () => {
         <label className="flex flex-col gap-1 text-sm">
           Max width (px)
           <Input
+            key={maxWidth}
             ref={maxWithRef}
             type="number"
             defaultValue={maxWidth}

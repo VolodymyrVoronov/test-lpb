@@ -29,6 +29,9 @@ const AvatarBuilderItems = lazy(
 );
 const BadgeBuilderItems = lazy(() => import("@/components/BadgeBuilderItems"));
 const CardBuilderItems = lazy(() => import("@/components/CardBuilderItems"));
+const CarouselBuilderItems = lazy(
+  () => import("@/components/CarouselBuilderItems"),
+);
 const ContainerAlignmentSettings = lazy(
   () => import("@/components/ContainerAligmentSettings"),
 );
@@ -110,6 +113,7 @@ const Main = () => {
             <AvatarBuilderItems addBuilderItem={addBuilderItem} />
             <BadgeBuilderItems addBuilderItem={addBuilderItem} />
             <CardBuilderItems addBuilderItem={addBuilderItem} />
+            <CarouselBuilderItems addBuilderItem={addBuilderItem} />
           </Suspense>
         </LeftSide>
 
